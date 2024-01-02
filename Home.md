@@ -22,9 +22,9 @@ For the latest information on App Auto-Patch check out https://techitout.xyz/app
 ## Thank you
 Thank you to everyone who has helped contribute to App Auto-Patch, including but not limited to:
 
--Dan Snelson ([@dan-snelson](https://github.com/dan-snelson))
--Andrew Spokes [@TechTrekkie](https://github.com/TechTrekkie)
--Andrew Barnett [@andrewmbarnett](https://github.com/AndrewMBarnett)
--Trevor Sysock [@bigmacadmin](https://github.com/bigmacadmin)
--Bart Reardon [@bartreardon](https://github.com/bartreardon)
--Charles Mangin ([@option8](https://github.com/option8))
+- Dan Snelson ([@dan-snelson](https://github.com/dan-snelson))
+- Andrew Spokes [@TechTrekkie](https://github.com/TechTrekkie)
+- Andrew Barnett [@andrewmbarnett](https://github.com/AndrewMBarnett)
+- Trevor Sysock [@bigmacadmin](https://github.com/bigmacadmin)
+- Bart Reardon [@bartreardon](https://github.com/bartreardon)
+- Charles Mangin ([@option8](https://github.com/option8))
