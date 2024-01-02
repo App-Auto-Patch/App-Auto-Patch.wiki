@@ -16,3 +16,4 @@ Although App Auto-Patch can be run completely silently, it is recommended that s
 ## Getting Started
 
 For the latest information on App Auto-Patch check out https://techitout.xyz/app-auto-patch
+https://github.com/robjschroeder/App-Auto-Patch/wiki/Getting-Started
