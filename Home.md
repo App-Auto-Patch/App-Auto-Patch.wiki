@@ -18,3 +18,11 @@ Although App Auto-Patch can be run completely silently, it is recommended that s
 [Getting Started Wiki Page](https://github.com/robjschroeder/App-Auto-Patch/wiki/Getting-Started)
 
 For the latest information on App Auto-Patch check out https://techitout.xyz/app-auto-patch
+
+## Thank you
+Thank you to everyone who has helped contribute to App Auto-Patch, including but not limited to:
+Dan Snelson ([@dan-snelson](https://github.com/dan-snelson))
+Andrew Spokes [@TechTrekkie](https://github.com/TechTrekkie)
+Andrew Barnett [@andrewmbarnett](https://github.com/AndrewMBarnett)
+Trevor Sysock ([@bigmacadmin](https://github.com/bigmacadmin))
+Charles Mangin ([@option8](https://github.com/option8))
