@@ -6,7 +6,7 @@
 2. Make any modifications to this script to fit your organizational needs.
 
 * Some modifications to consider include: 
-- scriptLog
+-- scriptLog
 - debugMode
 - deferralTimer (if using deferrals)
 - unattendedExit
