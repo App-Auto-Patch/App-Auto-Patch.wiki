@@ -5,6 +5,7 @@
 ```shell
 curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.com/robjschroeder/App-Auto-Patch/main/App-Auto-Patch-via-Dialog.zsh
 ```
+
 2. Make any modifications to this script to fit your organizational needs.
 
 * Some modifications to consider include: 
