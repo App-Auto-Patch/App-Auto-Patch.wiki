@@ -11,6 +11,18 @@ Ideal for essential software that should be consistently available across all co
 
 ## Ignored
 
+### Functionality
+Labels in this category instruct App Auto-Patch from interacting with installed applications. 
+### Use Case
+Perfect for situations where certain software should be left untouched by App Auto-Patch. This enables you to manage updates through alternative methods or preserve specific configurations without interference. 
+
 ## Optional
 
+### Functionality
+These labels direct App Auto-Patch to update only if the corresponding software is already installed on the computer. 
+### Use Case
+Suited for software that is not mandatory but should be updated when present. For instance if an app label is set to be optional, if it is installed, App Auto-Patch ensures it stays current. However, if not present, App Auto-Patch simply moves on without intervention. 
+
 ## Priority Rules
+
+Both `Optional` and `Required`
