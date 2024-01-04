@@ -20,7 +20,7 @@ curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.
 
 3. Upload the script to the MDM of your choice. If you are using Jamf Pro, you can make use of the Jamf Pro Script parameters. The current parameter labels are as follows: 
 
-* **Parameter 4:** Interactive Mode [ 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default) ]
+   * **Parameter 4:** Interactive Mode [ 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default) ]
 * **Parameter 5:** A space-separated list of Installomator labels to ignore (i.e., "microsoft* googlechrome* jamfconnect zoom* 1password* firefox* swiftdialog")
 * **Parameter 6:** A space-separated list of required Installomator labels (i.e., "firefoxpkg_intl")
 * **Parameter 7:** A space-separated list of optional Installomator labels (i.e., "renew") ** Does not support wildcards **
