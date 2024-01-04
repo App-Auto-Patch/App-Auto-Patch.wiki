@@ -3,7 +3,15 @@
 1. Download the latest App-Auto-Patch-via-Dialog.zsh script to your computer. The latest version can be found here: https://github.com/robjschroeder/App-Auto-Patch/blob/main/App-Auto-Patch-via-Dialog.zsh
 * If you'd like to use Terminal to download a copy and save it to your Downloads, open the Terminal application and paste the following command: 
 > curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.com/robjschroeder/App-Auto-Patch/main/App-Auto-Patch-via-Dialog.zsh
-2. Feel free to make any modifications to this script to fit your organizational needs.
+2. Make any modifications to this script to fit your organizational needs.
+
+* Some modifications to consider include: 
+- scriptLog
+- debugMode
+- deferralTimer (if using deferrals)
+- unattendedExit
+- Support Team Details
+
 3. Upload the script to the MDM of your choice. If you are using Jamf Pro, you can make use of the Jamf Pro Script parameters. The current parameter labels are as follows: 
 
 * **Parameter 4:** Interactive Mode [ 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default) ]
