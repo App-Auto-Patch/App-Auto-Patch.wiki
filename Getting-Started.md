@@ -1,5 +1,10 @@
 # Getting Started with App Auto-Patch
 
+Select your MDM for specific details. 
+(If your MDM is not listed here, you can follow the general walkthrough of Jamf for an idea of how the script is set up.)
+
+[Jamf Pro Deployment](Jamf-Pro-Deployment)
+
 1. Download the latest App-Auto-Patch-via-Dialog.zsh script to your computer. The latest version can be found here: https://github.com/robjschroeder/App-Auto-Patch/blob/main/App-Auto-Patch-via-Dialog.zsh
 * If you'd like to use Terminal to download a copy and save it to your Downloads, open the Terminal application and paste the following command: 
 ```shell
