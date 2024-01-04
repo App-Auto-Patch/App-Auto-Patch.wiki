@@ -2,6 +2,6 @@
 * [Introduction](Home)
 * [Getting Started](Getting-Started)
 
-### Deployment
+## Deployment
 * [Getting Started](Getting-Started)
 * [Jamf Pro Deployment](Jamf-Pro-Deployment)
