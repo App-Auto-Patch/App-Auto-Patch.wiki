@@ -6,12 +6,12 @@
 2. Feel free to make any modifications to this script to fit your organizational needs.
 3. Upload the script to the MDM of your choice. If you are using Jamf Pro, you can make use of the Jamf Pro Script parameters. The current parameter labels are as follows: 
 
-* Parameter 4: Interactive Mode [ 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default) ]
-* Parameter 5: A space-separated list of Installomator labels to ignore (i.e., "microsoft* googlechrome* jamfconnect zoom* 1password* firefox* swiftdialog")
-* Parameter 6: A space-separated list of required Installomator labels (i.e., "firefoxpkg_intl")
-* Parameter 7: A space-separated list of optional Installomator labels (i.e., "renew") ** Does not support wildcards **
-* Parameter 8: A space-separated list of options to override default Installomator options (i.e., BLOCKING_PROCESS_ACTION=prompt_user NOTIFY=silent LOGO=appstore)
-* Parameter 9: Number of times a user is allowed to defer before being forced to install updates. A value of "Disabled" will not display the deferral prompt. [ `integer` | Disabled (default) ]
+* **Parameter 4:** Interactive Mode [ 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default) ]
+* **Parameter 5:** A space-separated list of Installomator labels to ignore (i.e., "microsoft* googlechrome* jamfconnect zoom* 1password* firefox* swiftdialog")
+* **Parameter 6:** A space-separated list of required Installomator labels (i.e., "firefoxpkg_intl")
+* **Parameter 7:** A space-separated list of optional Installomator labels (i.e., "renew") ** Does not support wildcards **
+* **Parameter 8:** A space-separated list of options to override default Installomator options (i.e., BLOCKING_PROCESS_ACTION=prompt_user NOTIFY=silent LOGO=appstore)
+* **Parameter 9:** Number of times a user is allowed to defer before being forced to install updates. A value of "Disabled" will not display the deferral prompt. [ `integer` | Disabled (default) ]
 
 4. Once you have your script stored in your MDM, the next step would be to execute it on a test computer. If using Jamf Pro, create a policy. 
 5. The Jamf Pro policy will need to have the App Auto-Patch script added to the Script payload. Fill the script parameters to make sure you get the desired result of the script. 
