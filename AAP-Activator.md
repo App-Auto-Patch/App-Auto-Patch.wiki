@@ -8,7 +8,7 @@ The AAP Activator script is compatible with App Auto-Patch version `2.0.0` or la
 
 # Configuration Variables
 
-AAP Activator writes two essential variables to a configuration property list (.plist) file: 
+AAP Activator writes three essential variables to a configuration property list (.plist) file: 
 
 - AAPWeeklyPatching (True|False):
    - Determines if the patching process has been completed for the week
@@ -20,3 +20,9 @@ AAP Activator writes two essential variables to a configuration property list (.
    - Resets to `False` after 7 days, restarting the weekly patching cadence
 - AAPActivatorFlag
    - Signal for the App Auto-Patch script to automatically determine if triggered by AAP Activator
+
+# Process & Usage
+
+## Configuration
+The AAP Activator utilizes the existing `AppAutoPatchDeferrals.plist` configuration property list file created by the App Auto-Patch script, working seamlessly with or without the deferral workflow. 
+
