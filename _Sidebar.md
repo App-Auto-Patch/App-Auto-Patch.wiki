@@ -3,6 +3,7 @@
 * [Getting Started](Getting-Started)
 
 ## Deferrals
+* [Deferral Behavior](Deferral-Behavior)
 * [AAP-Activator](AAP-Activator)
 
 ## Deployment
