@@ -10,16 +10,13 @@ curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.
 
 * Some modifications to consider include: 
 
+```
 -- scriptLog
-
 -- debugMode
-
 -- deferralTimer (if using deferrals)
-
 -- unattendedExit
-
 -- Support Team Details
-
+```
 
 3. Upload the script to the MDM of your choice. If you are using Jamf Pro, you can make use of the Jamf Pro Script parameters. The current parameter labels are as follows: 
 
