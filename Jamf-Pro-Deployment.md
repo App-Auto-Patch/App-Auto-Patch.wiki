@@ -17,7 +17,7 @@ curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.
 -- unattendedExit
 -- Support Team Details
 ```
-[<img alt="App Auto Patch" src="Images/AAP-JP-SupportTeamDetails.png" width="128" />]
+Images/AAP-JP-SupportTeamDetails.png
 
 3. Upload the script to Jamf Pro, you can make use of the Jamf Pro Script parameters. The current parameter labels are as follows: 
 
