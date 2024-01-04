@@ -29,6 +29,8 @@ curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.
    * **Parameter 8:** A space-separated list of options to override default Installomator options (i.e., BLOCKING_PROCESS_ACTION=prompt_user NOTIFY=silent LOGO=appstore)
    * **Parameter 9:** Number of times a user is allowed to defer before being forced to install updates. A value of "Disabled" will not display the deferral prompt. [ `integer` | Disabled (default) ]
 
+![alt text](https://github.com/robjschroeder/App-Auto-Patch/blob/662215d5bc44a56dee9277c68799e4325e00130e/Images/AAP-JP-AddScript-Parameters.png "Jamf Pro Script Parameters")
+
 4. Once you have your script stored in Jamf Pro, create a policy. 
 5. The Jamf Pro policy will need to have the App Auto-Patch script added to the Script payload. Fill the script parameters to make sure you get the desired result of the script. 
    * Optionally, you can make the script available in Self Service for end-users to run on their own time. 
