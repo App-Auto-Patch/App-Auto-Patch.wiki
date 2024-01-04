@@ -29,5 +29,5 @@ curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.
 
 4. Once you have your script stored in your MDM, the next step would be to execute it on a test computer. If using Jamf Pro, create a policy. 
 5. The Jamf Pro policy will need to have the App Auto-Patch script added to the Script payload. Fill the script parameters to make sure you get the desired result of the script. 
-* Optionally, you can make the script available in Self Service for end-users to run on their own time. 
+   * Optionally, you can make the script available in Self Service for end-users to run on their own time. 
 6. Once you have the policy set up as you'd like, feel free to test it out. 
