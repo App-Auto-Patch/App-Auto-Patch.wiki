@@ -19,6 +19,24 @@ Although App Auto-Patch can be run completely silently, it is recommended that s
 
 For the latest information on App Auto-Patch check out https://techitout.xyz/app-auto-patch
 
+## Deferrals
+
+[Deferral Behavior](Deferral-Behavior)
+[AAP Activator](AAP-Activator)
+
+## Deployment
+
+[Jamf Pro Deployment](Jamf-Pro-Deployment)
+
+## Installomator
+
+[Installomator Integration](Installomator-Integration)
+[Populating App Labels](Populating-App-Labels)
+
+## End User Experience
+[Completely Silent](InteractiveMode-0)
+[Silent Discovery, Interactive Patching](InteractiveMode-1)
+[Full Interactive](InteractiveMode-2)
 ## Thank you
 Thank you to everyone who has helped contribute to App Auto-Patch, including but not limited to:
 
