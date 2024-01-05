@@ -20,6 +20,8 @@ This interactive approach keeps the user informed and engaged during the discove
 ### Update Notification
 Once the discovery process is complete, App Auto-Patch presents a list of applications that require updates. This list is displayed in an easy-to-understand dialog, providing users with clear information about which applications are out-of-date. 
 
+![alt text](https://github.com/robjschroeder/App-Auto-Patch/blob/a3c796d9cf67333ea58feb804f9d43059f70c57f/Images/AAP-Patching.png "AAP-Patching")
+
 ### Iterative Update Process
 - Applications to Update: Users are provided a list of applications that need updates. 
 - Feedback During Updates: As each application is updated, the user receives real-time feedback. This includes information such as the current application being updated, update progress and the status of each application's update.
