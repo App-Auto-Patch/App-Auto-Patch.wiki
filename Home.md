@@ -1,5 +1,8 @@
 # Welcome to the App-Auto-Patch wiki!
 
+<!-- markdownlint-disable-next-line first-line-heading no-inline-html -->
+[<img align="left" alt="App Auto Patch" src="https://github.com/robjschroeder/App-Auto-Patch/blob/976797289b43a75a8bdc40553046f47438817695/Images/AAPLogo.png" width="128" />](https://techitout.xyz/app-auto-patch)
+
 ## Introduction
 
 App Auto-Patch combines local application discovery, an Installomator integration, and user-friendly swiftDialog prompts to automate application patch management across Mac computers.
