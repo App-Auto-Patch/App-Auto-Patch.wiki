@@ -7,6 +7,12 @@ App Auto-Patch is designed to streamline the process of identifying and updating
 ### Discovery Feedback
 Upon launch, App Auto-Patch presents a dialog to the end-user via swiftDialog indicating the start of the discovery process. This ensure that the user is aware that App Auto-Patch is actively scanning for installed applications. 
 
+![alt text](https://github.com/robjschroeder/App-Auto-Patch/blob/a3c796d9cf67333ea58feb804f9d43059f70c57f/Images/AAP-Discovery.png "AAP-Discovery")
+
+If there are no updates found by App Auto-Patch, users will see an additional pop-up letting them know. 
+
+![alt text](https://github.com/robjschroeder/App-Auto-Patch/blob/a3c796d9cf67333ea58feb804f9d43059f70c57f/Images/AAP-AllAppsUpdated.png "AAP-NoUpdates")
+
 ### Process Feedback
 During the discovery phase, App Auto-Patch provides real-time feedback displaying information about the applications it is scanning and checking for updates. This includes: 
 - The application that is currently being evaluated
