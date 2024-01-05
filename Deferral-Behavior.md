@@ -1,6 +1,8 @@
 # App Auto-Patch: Deferrals
 
-A key feature of App Auto-Patch is its deferral system, which allows end-users to postpone updates. This page will discuss App Auto-Patch's deferral behavior, configurable through several variables. 
+A key feature of App Auto-Patch is its deferral system, which allows end-users to postpone updates. This page will discuss App Auto-Patch's deferral behavior, configurable through several variables.
+
+![alt text](https://github.com/robjschroeder/App-Auto-Patch/blob/976797289b43a75a8bdc40553046f47438817695/Images/AAP-Deferral.png "AAP-Deferrals") 
 
 ## Deferral Configuration
 
