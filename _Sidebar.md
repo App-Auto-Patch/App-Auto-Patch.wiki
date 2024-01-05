@@ -13,3 +13,8 @@
 ## Installomator
 * [Installomator Integration](Installomator-Integration)
 * [Populating App Labels](Populating-App-Labels)
+
+## End-User Experience
+* [Completely Silent](InteractiveMode-0)
+* [Silent Discovery, Interactive Patching](InteractiveMode-1)
+* [Full Interactive](InteractiveMode-2)
