@@ -22,6 +22,7 @@ For the latest information on App Auto-Patch check out https://techitout.xyz/app
 ## Deferrals
 
 [Deferral Behavior](Deferral-Behavior)
+
 [AAP Activator](AAP-Activator)
 
 ## Deployment
@@ -31,12 +32,16 @@ For the latest information on App Auto-Patch check out https://techitout.xyz/app
 ## Installomator
 
 [Installomator Integration](Installomator-Integration)
+
 [Populating App Labels](Populating-App-Labels)
 
 ## End User Experience
 [Completely Silent](InteractiveMode-0)
+
 [Silent Discovery, Interactive Patching](InteractiveMode-1)
+
 [Full Interactive](InteractiveMode-2)
+
 ## Thank you
 Thank you to everyone who has helped contribute to App Auto-Patch, including but not limited to:
 
