@@ -9,6 +9,7 @@
 ## Deployment
 * [Getting Started](Getting-Started)
 * [Jamf Pro Deployment](Jamf-Pro-Deployment)
+* [Jamf Self Service Example](Jamf-Self-Service)
 
 ## Installomator
 * [Installomator Integration](Installomator-Integration)
