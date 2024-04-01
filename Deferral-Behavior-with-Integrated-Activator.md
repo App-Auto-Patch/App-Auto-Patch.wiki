@@ -48,9 +48,9 @@ Integrating the Activator functionality into the AAP script refines the deferral
 
 ## Deferral Data Management
 
-### AppAutoPatchDeferrals.plist
+### AppAutoPatchStatus.plist
 
-The details of deferral usage can be found in the `AppAutoPatchDeferrals.plist`.
+The details of deferral usage can be found in the `AppAutoPatchStatus.plist`.
 
 ## User Experience
 
