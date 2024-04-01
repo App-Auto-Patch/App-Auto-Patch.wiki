@@ -1,5 +1,12 @@
 # AAP Activator
 
+
+***
+
+# ** AAP Activator is now built into App Auto-Patch as of version `2.10.0` **
+
+***
+
 The AAP Activator script is designed to complement App Auto-Patch, enhancing its functionality and ensuring efficient patching under specific conditions. This page provides an overview of the script, its configuration variables, and usage guidelines. 
 
 # Compatibility
