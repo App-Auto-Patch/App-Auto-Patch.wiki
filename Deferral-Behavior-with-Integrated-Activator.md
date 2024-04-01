@@ -18,6 +18,13 @@ The Activator, previously a separate component (AAP-Activator), is now embedded 
 
 ### `maxDisplayAssertionCount`: Sets the limit for deferred attempts due to Display Assertions. Input an integer to activate or leave blank to disable. 
 
+### `selfServicePatchingStatusModeReset`: Determines the behavior of the weekly patching status in "On-Demand/Self Service" mode when deferrals are disabled. Options include: 
+- `1` Never: The patching status will not automatically reset to `True`
+- `2` Always: The patching status will always reset to `True`
+- `3` On Success: The patching status will reset to `True` only if the patching process completes without errors
+
+### `ignoreDNDApps`: A comma-separated list of applications to exclude when evaluating Do Not Disturb (DND)/Display Asserations conditions (i.e., `ignoreDNDApps="firefox, Google Chrome, caffeinate"`). This allows for more nuanced control over patching interruptions by specifying applications that should be ignored during display assertion detection. 
+
 ## Enhanced Deferral Logic
 
 Integrating the Activator functionality into the AAP script refines the deferral logic, allowing the system to automatically manage patching intervals and execution based on the configured parameters. 
