@@ -28,9 +28,9 @@ For the latest information on App Auto-Patch check out https://techitout.xyz/app
 
 [Deferral Behavior with Integrated Activator](Deferral-Behavior-with-Integrated-Activator)
 
-[Deferral Behavior (old)](Deferral-Behavior)
+[Deferral Behavior (Version 2.9.7 and earlier)](Deferral-Behavior)
 
-[AAP Activator](AAP-Activator)
+[AAP Activator (Version 2.9.7 and earlier)](AAP-Activator)
 
 ## Deployment
 
