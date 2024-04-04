@@ -3,9 +3,9 @@
 * [Getting Started](Getting-Started)
 
 ## Deferrals
-* [Deferral Behavior with Integrated Activator](Deferral-Behavior-with-Integrated-Activator)
-* [Deferral Behavior](Deferral-Behavior)
-* [AAP-Activator](AAP-Activator)
+* [Deferral Behavior with Integrated Activator (Version 2.10.0 and newer)](Deferral-Behavior-with-Integrated-Activator)
+* [Deferral Behavior (Version 2.9.7 and earlier)](Deferral-Behavior)
+* [AAP-Activator (Version 2.9.7 and earlier)](AAP-Activator)
 
 ## Deployment
 * [Getting Started](Getting-Started)
