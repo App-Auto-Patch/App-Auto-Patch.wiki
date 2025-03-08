@@ -1,1 +1,0 @@
-Explain the integration that App Auto-Patch uses with Installomator
