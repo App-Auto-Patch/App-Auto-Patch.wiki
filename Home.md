@@ -31,6 +31,8 @@ Although App Auto-Patch can be run completely silently, it is recommended that s
 
 [Getting Started Wiki Page](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/Getting-Started)
 
+[<img alt="App Auto Patch" src="https://github.com/robjschroeder/App-Auto-Patch/blob/6a7ace89d2f4fc6641b1829f04950bbf3401b6f1/Images/AAP-Demo.gif" />](https://techitout.xyz/app-auto-patch)
+
 ## Thank you
 Thank you to everyone who has helped contribute to App Auto-Patch, including but not limited to:
 
