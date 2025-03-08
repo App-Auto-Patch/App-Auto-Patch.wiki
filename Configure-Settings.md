@@ -16,6 +16,9 @@ Command option examples:
 `--reset-defaults`
 `--reset-labels`
 
+### Additional Command Line Triggers
+Various command line triggers are described throughout the wiki. You can find a list of all available command line triggers at the following page: [Command Line Options](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/Command-Line-Options)
+
 # MDM Configuration Profile
 If there are specific `AAP` options you plan to set "permanently" then it is recommended to deploy these settings via a MDM configuration profile. This also ensures that these settings are enforced. In other words, if a specific AAP option is deployed via a MDM configuration profile then it cannot be ignored or changed via local command options. 
 
