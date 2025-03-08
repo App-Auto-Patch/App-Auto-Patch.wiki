@@ -21,11 +21,6 @@ If there are specific `AAP` options you plan to set "permanently" then it is rec
 
 The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The following are the options available to configure via MDM:
 
-### VerboseMode
-* Generate additional debugging output to the command line and various `AAP` logs.
-* Options: [ TRUE | FALSE (default) ]
-* Data Type: String
-
 ### AppTitle
 * Allows you to customize the name of App Auto-Patch to something else
 * Data Type: String
