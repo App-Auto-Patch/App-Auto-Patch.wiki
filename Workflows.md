@@ -19,3 +19,16 @@ Configuration profile example:<br />
 As a default, if the AAP workflow completes, `AAP` automatically relaunches every 24 hours. Additionally, every time `AAP` starts up it also checks for settings deployed via configuration profile.
 
 While the `--workflow-disable-relaunch` option disables this behavior, you can also adjust the timing of the automatic relaunch via the `--deferral-timer-workflow-relaunch option`.
+
+## Disable App Discovery
+Can be used to disable the app discovery phase which can be beneficial with testing.
+
+Command option example:<br />
+`--workflow-disable-app-discovery`
+
+Command option disable example:<br />
+`--workflow-disable-app-discovery-off`
+
+Configuration profile example:<br />
+`<key>WorkflowDisableAppDiscovery</key>`<br />
+`<true/>`
