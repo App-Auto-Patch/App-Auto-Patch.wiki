@@ -1,1 +1,0 @@
-Different EAs that can be used with App Auto-Patch
