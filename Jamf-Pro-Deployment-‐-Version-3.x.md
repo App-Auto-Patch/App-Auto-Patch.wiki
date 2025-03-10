@@ -14,11 +14,11 @@ You can find a list comparing the 2.x and 3.x options for migrating here: [AAP 3
 
 To assist with creating a configuration profile, there are manifest files available for both third-party profile creators and Jamf schema:
 
-[App-Auto-Patch 3.0 Manifest](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/3.0/Resources/xyz.techitout.appAutoPatch-manifest.plist) : Can be used with ProfileCreator or iMazing Profile Editor. We are working on having this added to the ProfileManifests repository so it's automatically available in these applications. 
+[App-Auto-Patch 3.0 Manifest](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/Manifests/xyz.techitout.appAutoPatch-manifest.plist) : Can be used with ProfileCreator or iMazing Profile Editor. We are working on having this added to the ProfileManifests repository so it's automatically available in these applications. 
 
 ![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/8dbf296c646ff5284f483f37584b4b0ebbfa3f31/Images/AAP-Profile-Editor-Example.png)
 
-[App-Auto-Patch 3.0 Jamf JSON Schema](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/3.0/Resources/xyz.techitout.appAutoPatch-manifest-jamf.json)
+[App-Auto-Patch 3.0 Jamf JSON Schema](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/Manifests/xyz.techitout.appAutoPatch-manifest-jamf.json)
 
 You can add this schema to Jamf by creating a new coniguration profile -> Application & Custom Settings -> External Applications -> Add -> Custom Schema -> Add schema -> copy/pasta the JSON or upload the JSON file -> Click Save.
 ![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/3edaaa397a4ef51eacd1b183403e31a935d05e94/Images/AAP-Jamf%20JSON%20Schema%20-%20Setup.png)
