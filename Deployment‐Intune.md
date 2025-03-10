@@ -1,12 +1,12 @@
 # Deploying App Auto-Patch via Intune
 
 ## Problem:
-Intune handles macOS script execution a little differently which prevents certain variables such as the `BASH_SOURCE`. As a result, the logic built in to App Auto-Patch to install itself will fail when running the script from Intune
+Intune handles macOS script execution a little differently which prevents certain variables from populating properly such as the `BASH_SOURCE`. As a result, the logic built in to App Auto-Patch to install itself will fail when running the script from Intune.
 
 ## Solution:
 There are multiple ways to handle deploying App Auto-Patch from Intune
 
-### Option 1: Use a package to deploy the script to a temporary location and a postinstall script to run the script.
+### Option 1: Use a package to deploy the script to a temporary location and a postinstall script to run the script from the temp location.
 
 You can use various package building tools. For this example, I used Jamf Composer
 
@@ -17,6 +17,15 @@ You can use various package building tools. For this example, I used Jamf Compos
 ![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/359e4ad6766c8653375deb1b5055bcd01c9abb3b/Images/AAP-Installer-Package01.png)
 
 * Add a postinstall script to the package which will set the permissions for the script and execute the AAP script
+
+`#!/bin/zsh --no-rcs`
+
+`# Temporary download folder`\
+`AAP_TEMP="/var/tmp/AAP"`
+
+`#Install App Auto-Patch`\
+`chmod a+x $AAP_TEMP/App-Auto-Patch-via-Dialog.zsh`\
+`$AAP_TEMP/App-Auto-Patch-via-Dialog.zsh --reset-defaults --reset-labels`
 
 ![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/359e4ad6766c8653375deb1b5055bcd01c9abb3b/Images/AAP-Installer-Package02.png)
 
