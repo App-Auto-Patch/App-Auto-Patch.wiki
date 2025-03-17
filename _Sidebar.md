@@ -6,6 +6,7 @@
 ## Deferrals
 * [Deferral Behavior](Deferral-Behavior)
 * [Count Deadlines](Count-Deadlines)
+* [Days Deadlines(3.1)](Days-Deadlines) 
 
 ## Configuration
 * [Configure Settings](Configure-Settings)
