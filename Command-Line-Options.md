@@ -39,10 +39,10 @@ This page contains a list of all available command line options. More specific d
 * Data Type: Integer
 
 **Command option example:**\
-`--deferral-timer-defaults=1440`
+`--deferral-timer-default=1440`
 
 **Command option disable example:**\
-`--deferral-timer-defaults=X`
+`--deferral-timer-default=X`
 
 ## --deferral-timer-error=
 * Amount of time in Minutes that AAP will defer if any errors are detected throughout the process
