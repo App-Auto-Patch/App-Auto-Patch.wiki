@@ -3,6 +3,23 @@ After the discovery phase, this workflow will bypass any deferral workflows and 
 Command option example:<br />
 `--workflow-install-now`
 
+## Workflow Install Now Patching Status Action
+This function determines if Patching Completion Status should be set to `TRUE` when using the `--workflow-install-now` option. The available options are `NEVER` , `ALWAYS` , `SUCCESS`. By default this is set to `SUCCESS` so the Patching Completion Status is set to TRUE only if all patching is successful and there are no errors
+
+Command option example - NEVER:<br />
+`--workflow-install-now-patching-status-action-never`
+
+Command option example - ALWAYS:<br />
+`--workflow-install-now-patching-status-action-always`
+
+Command option example - SUCCESS:<br />
+`--workflow-install-now-patching-status-action-success`
+
+Configuration profile example:<br />
+`<key>WorkflowInstallNowPatchingStatusAction</key>`<br />
+`<string>SUCCESS</string>`
+
+
 ## Disable Automatic Relaunch
 Disable the automatic relaunch of `AAP` after the current workflow successfully completes.
 
