@@ -47,6 +47,6 @@ When used along with the `--deadline-days-focus` option, logically the `--deadli
 Delete all locally set days deadlines, thus returning to the default behavior of an unlimited number of deferrals.
 
 **Command option example**\
-`--deadline-days-delete-all`\
+`--deadline-days-delete-all`
 
 This option can not be set via an MDM configuration profile. However, any other deadline options that are specified via an MDM configuration profile remain in effect.
