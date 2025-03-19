@@ -17,7 +17,7 @@
 * [Workflows](Workflows)
 * [Jamf Pro Deployment](Jamf-Pro-Deployment-‐-Version-3.x)
 * [Jamf Self Service Example](Jamf-Self-Service‐Version-3.x)
-* [Intune/Mosyle Deployment Example](Deployment‐Intune-Mosyle-Etc)
+* [Intune & Mosyle Deployment Example](Deployment‐Intune‐Mosyle‐Etc)
 
 ## End-User Experience
 * [End-User Experience](End-User-Experience)
