@@ -1,10 +1,10 @@
-# Deploying App Auto-Patch via Intune
+# Deploying App Auto-Patch via Intune, Mosyle or other MDM's
 
 ## Problem:
-Intune handles macOS script execution a little differently which prevents certain variables from populating properly such as the `BASH_SOURCE`. As a result, the logic built in to App Auto-Patch to install itself will fail when running the script from Intune.
+Intune and Mosyle handles macOS script execution a little differently which prevents certain variables from populating properly such as the `BASH_SOURCE`. As a result, the logic built in to App Auto-Patch to install itself will fail when running the script from Intune or Mosyle. This may affect other MDM's as well. You'll notice that the /Library/Management/AppAutoPatch folder will get created but the appautopatch script will not be in the folder. If that is the case, you will need to pre-load the script to a local temporary folder and execute it from that location instead of from the MDM.
 
 ## Solution:
-There are multiple ways to handle deploying App Auto-Patch from Intune
+There are multiple ways to handle deploying App Auto-Patch this way:
 
 ### Option 1: Use a package to deploy the script to a temporary location and a postinstall script to run the script from the temp location.
 
