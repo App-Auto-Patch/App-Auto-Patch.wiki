@@ -13,6 +13,8 @@ The maximum number of automatic deferrals allowed if the system is in user-enabl
 `<key>DeadlineCountFocus</key>`\
 `<string>5</string>`
 
+The `--deadline-count-focus` deadline count must be met before the `--deadline-count-hard` deadline counters are started. Also, other maximum [days deadlines](Days-Deadlines) that have passed can override the focus count deadline. 
+
 You should also consider setting the `--defferal-timer-focus` option, otherwise the focus deferral timer is based on the default deferral timer.
 
 # Hard Count Deadline
@@ -27,6 +29,9 @@ The maximum number of user selected deferrals allowed before AAP automatically i
 **Configuration profile example:**\
 `<key>DeadlineCountHard</key>`\
 `<string>5</string>`
+
+If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-hard` deadline counter is started. Also, other maximum [days deadlines](Days-Deadlines) that have passed can override the hard count deadline.
+
 
 # Delete All Count Deadlines
 Delete all locally set count deadlines, thus returning to the default behavior of an unlimited number of deferrals.
