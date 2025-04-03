@@ -14,3 +14,6 @@ The best way to get started with App Auto-Patch is to test it locally via comman
 * You can list all possibly AAP options by using the `appautopatch --usage` option. You can also open your default browser to this wiki by using the `appautopatch --help`
 * If you want to disable AAP without uninstalling it use `sudo appautopatch --workflow-disable-relaunch --reset-defaults` in the Terminal.
 * If you want to uninstall AAP you can do so by running `sudo appautopatch --uninstall`.
+
+# Logs
+The App Auto Patch script logs all activity. The logs are located at `/Library/Management/AppAutoPatch/logs/`. You can produce detailed logs to assist in troubleshooting by running with `--verbose-mode`. Once done troubleshooting, you can disable verbose mode with `--verbose-mode-off`
