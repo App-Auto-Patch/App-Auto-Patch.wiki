@@ -1,5 +1,8 @@
 ## Workflow Install Now (Self Service)
 After the discovery phase, this workflow will bypass any deferral workflows and will proceed to the installation phase. This is ideal for a self-service policy that can be triggered by running `sudo appautopatch --workflow-install-now`
+
+All dialogs will display with this workflow, ignoring the `interactiveMode` setting
+
 Command option example:<br />
 `--workflow-install-now`
 
