@@ -16,10 +16,13 @@ The following options are available for this key:
 
 * `Main`: This is the default option. This uses the latest updates available that have been pushed to the [Main Installomator Branch](https://github.com/Installomator/Installomator/tree/main). This branch is typically updated regularly with new Pull Requests that have been reviewed by the Installomator team to be integrated into the script. When you are looking for the very latest patched application labels, this is the option you will want to use.
 * `Release`: This uses the [Release branch](https://github.com/Installomator/Installomator/tree/release) which will be sitting at the latest (non-beta) release version. This should be the safest code to use, but it may not contain the latest fixes to application labels that the Main branch contains.
-* `Custom`: This option enables you to use your own custom Installomator fork from GitHub. Your custom fork must contain the `installomator.sh` script as well as the all of the fragments label files ([https://github.com/Installomator/Installomator/tree/main/fragments/labels](https://github.com/Installomator/Installomator/tree/main/fragments/labels)). Any updates to labels or additions need to have a matching `fragments/labels/labelname.sh` file to work properly. Instructions for setting the keys to use this option are below:
+* `Custom`: This option enables you to use your own custom Installomator fork from GitHub. Instructions for setting the keys to use this option are below:
 
 ### Custom Installomator Repo
-To use the Custom Installomator option, you must set the following keys:
+To use the Custom Installomator option, your custom fork must contain the `installomator.sh` script as well as the all of the fragments label files ([https://github.com/Installomator/Installomator/tree/main/fragments/labels](https://github.com/Installomator/Installomator/tree/main/fragments/labels)). Any updates to labels or additions need to have a matching `fragments/labels/labelname.sh` file to work properly. 
+
+The following are the keys that need to be set for this option:
+
 * `InstallomatorVersion` to `Custom`
 * `InstallomatorVersionCustomRepoPath` to the Github Site and Repository name in the following format: `site_name/repo_name`. For example, if my custom fork is located at `https://github.com/TechTrekkie/Installomator`, I would set this key to `techtrekkie/installomator`
 * `InstallomatorVersionCustomBranchName` to the name of the branch you want to use in your custom repo. In my example, I would use `main`
