@@ -3,12 +3,28 @@
 At the core of App Auto-Patch is its integration with the [Installomator](https://github.com/Installomator/Installomator) project, which plays a crucial role in comparing the versions of installed applications against what is the latest available releases, and then helps to facilitate the update process. 
 
 Utilizing Installomator's capabilities, App Auto-Patch efficiently helps to keep installed applications on Macs up-to-date. 
+App Auto-Patch uses Installomator to find the latest version of the app label for each application installed on the Mac, then compares the two versions to determine whether an update is necessary. 
 
-## Version Comparison
-- Current vs Latest Version: App Auto-Patch uses Installomator to find the latest version of the app label for each application installed on the Mac, then compares the two versions to determine whether an update is necessary. 
+## Installomator Versions
+You can configure which Installomator Branch to use from the Installomator Github Repo by utilizing the 'InstallomatorVersion' MDM key. 
 
-## Updating Applications
-- Seamless Batch Updating: Easily update applications to the latest version with minimal effort for all installed applications at once. 
+**Configuration profile example:**\
+`<key>InstallomatorVersion</key>`\
+`<string>Main</string>`
+
+The following options are available for this key:
+
+* `Main`: This is the default option. This uses the latest updates available that have been pushed to the [Main Installomator Branch](https://github.com/Installomator/Installomator/tree/main). This branch is typically updated regularly with new Pull Requests that have been reviewed by the Installomator team to be integrated into the script. When you are looking for the very latest patched application labels, this is the option you will want to use.
+* `Release`: This uses the [Release branch](https://github.com/Installomator/Installomator/tree/release) which will be sitting at the latest (non-beta) release version. This should be the safest code to use, but it may not contain the latest fixes to application labels that the Main branch contains.
+* `Custom`: This option enables you to use your own custom Installomator fork from GitHub. Your custom fork must contain the `installomator.sh` script as well as the all of the fragments label files ([https://github.com/Installomator/Installomator/tree/main/fragments/labels](https://github.com/Installomator/Installomator/tree/main/fragments/labels)). Any updates to labels or additions need to have a matching `fragments/labels/labelname.sh` file to work properly. Instructions for setting the keys to use this option are below:
+
+### Custom Installomator Repo
+To use the Custom Installomator option, you must set the following keys:
+* `InstallomatorVersion` to `Custom`
+* `InstallomatorVersionCustomRepoPath` to the Github Site and Repository name in the following format: `site_name/repo_name`. For example, if my custom fork is located at `https://github.com/TechTrekkie/Installomator`, I would set this key to `techtrekkie/installomator`
+* `InstallomatorVersionCustomBranchName` to the name of the branch you want to use in your custom repo. In my example, I would use `main`
+
+
 
 ## Blocking Process Action
 Installomator has a built-in function for handling blocking processes, such as an app being open. You can configure this by adding the `BLOCKING_PROCESS_ACTION=` to the `InstallomatorOptions` variable. The `BLOCKING_PROCESS_ACTION` variable controls the behavior of the script when it finds a blocking process running. The default value is `tell_user`. BLOCKING_PROCESS_ACTION prompts use AppleScript popups for interact with the user.
