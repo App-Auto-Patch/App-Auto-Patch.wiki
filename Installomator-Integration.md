@@ -46,6 +46,13 @@ Installomator has a built-in function for handling blocking processes, such as a
 * `kill`: kill process without prompting or giving the user a chance to save.
 If any process was closed, Installomator will try to open the app again, after the update process is done.
 
+## Installomator Update Disable
+The AAP script will automatically check to see if there is a newer version of Installomator on GitHub than what currently exists in the `AAP` working folder. If you do not want Installomator to be automatically updated, you can disable it using the `InstallomatorUpdateDisable` key to `TRUE`
+
+**Configuration profile example:**<br /> 
+`<key>InstallomatorUpdateDisable</key>`<br /> 
+`<string>TRUE</string>`
+
 ## Additional Installomator Options
 You can find all of the available Installomator options in the [Installomator Wiki](https://github.com/Installomator/Installomator/wiki/Configuration-and-Variables)
 
