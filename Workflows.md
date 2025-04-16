@@ -6,6 +6,13 @@ All dialogs will display with this workflow, ignoring the `interactiveMode` sett
 Command option example:<br />
 `--workflow-install-now`
 
+## Workflow Install Now Silent (Version 3.2+)
+Similar to the `--workflow-install-now` function, but does not display any dialogs from `App Auto-Patch`. Installomator dialogs will need to be controlled separately via [BLOCKING_PROCESS_ACTION](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/Installomator-Integration#blocking-process-action) using the `InstallomatorOptions` key. 
+This function can be run using `sudo appautopatch --workflow-install-now-silent`
+
+Command option example:<br />
+`--workflow-install-now-silent`
+
 ## Workflow Install Now Patching Status Action
 This function determines if Patching Completion Status should be set to `TRUE` when using the `--workflow-install-now` option. The available options are `NEVER` , `ALWAYS` , `SUCCESS`. By default this is set to `SUCCESS` so the Patching Completion Status is set to TRUE only if all patching is successful and there are no errors
 
