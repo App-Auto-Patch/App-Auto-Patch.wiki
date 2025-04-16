@@ -6,6 +6,11 @@ To make the process of creating additional language elements, the Configuration 
 
 ![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/3f1041b2479386f364732010831ab8c281611015/Images/AAP-Language%20Support-Dialog%20Elements.png)
 
+Here is an example of how the Deferral Dialog looks with a Spanish language entry:
+![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/31ee176784715008e343a74d3ee233e1fdeb8c5d/Images/AAP-Defferal%20Dialog%20Spanish.png)
+
+### Configuration Options
+
 To add dialog elements for additional languages, you can add the following keys under the `userInterface:dialogElements` key.
 ### Language code
 * `language` (Ex: `en`): This is required in order to match the dialog elements with the language set on the users Mac
