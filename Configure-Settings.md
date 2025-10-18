@@ -80,7 +80,7 @@ The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The fol
 * Data Type: String
 
 ### DialogTimeoutDeferral
-* Time given to the user to respond to deferral prompt if enabled
+* Time in seconds given to the user to respond to deferral prompt if enabled
 * Data Type: Integer
 * Example: 300
 
