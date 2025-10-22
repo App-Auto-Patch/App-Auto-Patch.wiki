@@ -24,7 +24,7 @@
 * [Completely Silent](InteractiveMode-0)
 * [Silent Discovery, Interactive Patching](InteractiveMode-1)
 * [Full Interactive](InteractiveMode-2)
-* [User Interface | Multi-Langauge Support (3.2+)](User-Interface-%7C-Multi‐Language-Support-(3.2-))
+* [User Interface | Multi-Langauge Support (3.2+)](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/User-Interface-%7C-Multi%E2%80%90Language-Support)
 
 ## Support
 * [Support, Feature-Requests, & Issue Reports](Support,-Feature-Requests,-&-Issue-Reports)
