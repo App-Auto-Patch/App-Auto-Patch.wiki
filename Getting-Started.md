@@ -1,12 +1,12 @@
-The best way to get started with App Auto-Patch is to test it locally via command line. This allows you to try different options and view the log as the workflow is running and enable debug-mode to prevent any app updates from occuring
+The best way to get started with App Auto-Patch is to test it locally via the command line. This allows you to try different options and view the log as the workflow runs, and enable debug-mode to prevent any app updates from occurring.
 
 # Testing App Auto-Patch Locally
 1. Download the main version of AAP from the releases page
 2. Give the downloaded AAP script file the appropriate execute permissions: `sudo chmod a+x ~/Downloads/App-Auto-Patch-via-Dialog.zsh`
 3. APP must run with root permissions, and the debug mode is enabled with the `--debug-mode` option: `sudo ~/Downloads/App-Auto-Patch-via-Dialog.zsh --debug-mode`
-4. The AAP script automatically installs itself and necessary components anytime it's ran from outside the working folder /Library/Management/AppAutoPatch/
-5. After AAP installs itself, it automatically starts the workflow in debug mode and the dialog for analyzing applications should appear.
-6. Once installed, you can use AAP like any other built-in command line tool. To test a workflow again or try other options, simply start with `sudo appautopatch` followed by any other options in the Terminal.
+4. The AAP script automatically installs itself and the necessary components anytime it's run from outside the working folder /Library/Management/AppAutoPatch/
+5. After AAP installs itself, it automatically starts the workflow in debug mode, and the dialog for analyzing applications should appear.
+6. Once installed, you can use AAP like any other built-in command-line tool. To test a workflow again or try different options, simply start with `sudo appautopatch` followed by any other options in the Terminal.
 
 # Getting Started Tips
 * When AAP runs, it maintains a settings file similar to a regular application. For example, you only need to use the `--debug-mode` option once. After that, every time you run `sudo appautopatch`, it remains in debug-mode until you disable it via the `--debug-mode-off` option
