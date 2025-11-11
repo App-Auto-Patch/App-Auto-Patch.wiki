@@ -18,7 +18,7 @@ The best way to get started with App Auto-Patch is to test it locally via the co
 # Configuration Profiles
 * Managed Configuration: If you use a managed configuration from your MDM, the configuration profile gets stored in `/Library/Managed Preferences/xyz.techitout.appAutoPatch.plist`
 * Local Configuration: All settings, options, and information used by App Auto-Patch get stored in a local configuration profile in the install folder. If you are using a Managed configuration, those options get pulled from the Managed profile and are also populated in the local profile. 
-  * The default filename and install location are `/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatch.plist`
+  * The default location and filename are `/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatch.plist`
 
 # Logs
 The App Auto Patch script logs all activity. The logs are located at `/Library/Management/AppAutoPatch/logs/`. You can produce detailed logs to assist in troubleshooting by running with `--verbose-mode`. Once done troubleshooting, you can disable verbose mode with `--verbose-mode-off`
