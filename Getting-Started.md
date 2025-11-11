@@ -9,14 +9,19 @@ The best way to get started with App Auto-Patch is to test it locally via comman
 6. Once installed, you can use AAP like any other built-in command line tool. To test a workflow again or try other options, simply start with `sudo appautopatch` followed by any other options in the Terminal.
 
 # Getting Started Tips
-* When AAP runs it maintains a settings file similar to a regular application. For example, you only need to use the `--debug-mode` option once. After that, every time you run `sudo appautopatch` it remains in debug-mode until you disable it via the `--debug-mode-off` option
+* When AAP runs, it maintains a settings file similar to a regular application. For example, you only need to use the `--debug-mode` option once. After that, every time you run `sudo appautopatch`, it remains in debug-mode until you disable it via the `--debug-mode-off` option
 * If you need to test deferral options or dialog changes, you can use the `--workflow-disable-app-discovery` trigger in addition to the `--debug-mode` trigger to skip a lengthy discovery phase and test the rest of the workflow.
-* You can list all possibly AAP options by using the `appautopatch --usage` option. You can also open your default browser to this wiki by using the `appautopatch --help`
-* If you want to disable AAP without uninstalling it use `sudo appautopatch --workflow-disable-relaunch --reset-defaults` in the Terminal.
-* If you want to uninstall AAP you can do so by running `sudo appautopatch --uninstall`.
+* You can list all possible AAP options by using the `appautopatch --usage` option. You can also open your default browser to this wiki by using the `appautopatch --help`
+* If you want to disable AAP without uninstalling it, use `sudo appautopatch --workflow-disable-relaunch --reset-defaults` in the Terminal.
+* If you want to uninstall AAP, you can do so by running `sudo appautopatch --uninstall`.
+
+# Configuration Profiles
+* Managed Configuration: If you use a managed configuration from your MDM, the configuration profile gets stored in `/Library/Managed Preferences/xyz.techitout.appAutoPatch.plist`
+* Local Configuration: All settings, options, and information used by App Auto-Patch get stored in a local configuration profile in the install folder. If you are using a Managed configuration, those options get pulled from the Managed profile and are also populated in the local profile. 
+  * The default filename and install location are `/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatch.plist`
 
 # Logs
 The App Auto Patch script logs all activity. The logs are located at `/Library/Management/AppAutoPatch/logs/`. You can produce detailed logs to assist in troubleshooting by running with `--verbose-mode`. Once done troubleshooting, you can disable verbose mode with `--verbose-mode-off`
 
 # Managed Login Item Configuration Profile
-For macOS 13 and newer, you will want to consider deploying a managed login item configuration profile to prevent end-users from disabling the App Auto Patch LaunchDaemon. There is an [Managed-Login-Item-Example-Configuration-Profile](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/App%20Auto-Patch%20Managed%20Login%20Item%20Example.mobileconfig) in the Resources folder
+For macOS 13 and later, consider deploying a managed login item configuration profile to prevent end-users from disabling the App Auto Patch LaunchDaemon. There is an [Managed-Login-Item-Example-Configuration-Profile](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/App%20Auto-Patch%20Managed%20Login%20Item%20Example.mobileconfig) in the Resources folder
