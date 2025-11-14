@@ -10,7 +10,7 @@ The `AAP` settings file default location is /Library/Management/AppAutoPatch/xyz
 
 # Reset Local App Auto-Patch Settings or Labels
 
-Delete all locally saved options or labels, returning them to their default setting.
+Delete all locally saved options or labels, returning them to their default settings, reset deferrals, reset patching completion status.
 
 Command option examples:
 `--reset-defaults`
