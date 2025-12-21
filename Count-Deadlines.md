@@ -37,7 +37,7 @@ If you also use the `--deadline-count-focus` option then it's deadline count mus
 Delete all locally set count deadlines, thus returning to the default behavior of an unlimited number of deferrals.
 
 **Command option example**\
-`--deadline-count-delete-all`\
+`--deadline-count-delete-all`
 
 This option can not be set via an MDM configuration profile. However, any other deadline options that are specified via an MDM configuration profile remain in effect.
 
