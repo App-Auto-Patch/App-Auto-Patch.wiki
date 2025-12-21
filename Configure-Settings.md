@@ -159,6 +159,16 @@ Options: [ Defer | Continue ]
 * Data Type: String
 * Example: desktoppr dockutil nudgesuite
 
+### SelfUpdateEnabled
+* Determines if AAP will automatically check for updates
+* Data Type: Boolean
+`<true/> | <false/>`
+
+### SelfUpdateFrequency
+* Determines how frequently AAP will automatically check for updates
+* Data Type: String
+* Options: `daily|weekly|monthly`
+
 ### SupportTeamEmail
 * For the Support Team details that display in the Help Message
 * Data Type: String
