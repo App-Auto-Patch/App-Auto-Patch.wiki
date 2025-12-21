@@ -5,6 +5,8 @@ At the core of App Auto-Patch is its integration with the [Installomator](https:
 Utilizing Installomator's capabilities, App Auto-Patch efficiently helps to keep installed applications on Macs up-to-date. 
 App Auto-Patch uses Installomator to find the latest version of the app label for each application installed on the Mac, then compares the two versions to determine whether an update is necessary. 
 
+App Auto-Patch contains logic to check if Installomator is successfully downloaded and installed during the `AAP` install process. If it fails, `AAP` will retry a total of three (3) times. If all attempts fail, `AAP` will not continue. This will prevent labels from populating incorrectly since the label files are needed for the process.
+
 ## Installomator Versions
 You can configure which Installomator Branch to use from the Installomator Github Repo by utilizing the 'InstallomatorVersion' MDM key. 
 
