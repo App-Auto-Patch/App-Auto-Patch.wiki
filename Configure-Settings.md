@@ -113,6 +113,25 @@ Options: [ Defer | Continue ]
 * Data Type: Integer
 * Options: 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default)
 
+### monthly_patching_cadence_enabled
+* Determines if Monthly Patching Cadence is enabled [See more info...](Monthly-Patching-Cadence)
+* Data Type: Boolean `<true/> | <false/>`
+
+### monthly_patching_cadence_ordinal_value
+* Week of the month you want AAP to be scheduled
+* Data Type: String
+* Options: `first|second|third|fourth|fifth|final`
+
+### monthly_patching_cadence_weekday_index
+* Day of the week you want AAP to be scheduled
+* Data Type: String
+* Options:`sunday|monday|tuesday|wednesday|thursday|friday|saturday`
+
+### monthly_patching_cadence_start_time
+* Local time you want AAP to be scheduled
+* Data Type: String
+* Example: `09:00:00`
+
 ### OptionalLabels
 * A space-separated list of optional Installomator labels. Labels in this category are only included if the app exists on the end-users device and will force install even if its the latest version. **Does Not Support Wildcards**
 * Data Type: String
