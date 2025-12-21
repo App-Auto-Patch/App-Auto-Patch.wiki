@@ -12,6 +12,7 @@
 ## Configuration
 * [Configure Settings](Configure-Settings)
 * [Populating App Labels](Populating-App-Labels)
+* [Command Line Options/Triggers](Command-Line-Options)
 
 ## Deployment
 * [Getting Started](Getting-Started)
