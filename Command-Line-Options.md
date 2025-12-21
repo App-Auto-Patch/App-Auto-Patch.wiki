@@ -134,6 +134,16 @@ This page contains a list of all available command line options. More specific d
 **Command option example:**\
 `--reset-labels`
 
+## Self Update Check
+`--force-self-update-check`
+* will force a one time self update check
+
+`--self-update-enabled` `--self-update-disabled`
+* Enables or Disables automatic self update check
+
+`--self-update-frequency=daily|weekly|monthly`
+* Determines how frequently AAP will run a self update check
+
 ## --webhook-url-slack=
 * The Slack Webhook URL to use if `WebhookFeature` is set to TRUE
 * Data Type: String
