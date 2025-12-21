@@ -6,7 +6,8 @@
 ## Deferrals
 * [Deferral Behavior](Deferral-Behavior)
 * [Count Deadlines](Count-Deadlines)
-* [Days Deadlines(3.1)](Days-Deadlines) 
+* [Days Deadlines](Days-Deadlines)
+* [Monthly Patching Cadence](Monthly-Patching-Cadence)
 
 ## Configuration
 * [Configure Settings](Configure-Settings)
