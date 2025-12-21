@@ -8,6 +8,7 @@
 * [Count Deadlines](Count-Deadlines)
 * [Days Deadlines](Days-Deadlines)
 * [Monthly Patching Cadence](Monthly-Patching-Cadence)
+* [Zoom Call Active Check](Zoom-Call-Active-Check)
 
 ## Configuration
 * [Version Comparison Methods](Version-Comparison-Methods)
