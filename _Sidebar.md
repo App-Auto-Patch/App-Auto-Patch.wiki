@@ -31,8 +31,3 @@
 * [Support, Feature-Requests, & Issue Reports](Support,-Feature-Requests,-&-Issue-Reports)
 
 ***
-
-## App Auto-Patch 2.x
-* [Jamf Pro Deployment](Jamf-Pro-Deployment-‐-Version-2.x)
-* [Jamf Self Service Example](Jamf-Self-Service-‐-Version-2.x)
-* [Deferral Behavior with Integrated Activator](Deferral-Behavior-with-Integrated-Activator‐Version-2.x)
