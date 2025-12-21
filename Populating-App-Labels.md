@@ -30,3 +30,6 @@ Both `Optional` and `Required` labels take precedence over `Ignored` labels.
 This flexibility allows a nuanced control, enabling the use of wildcards in `Ignored` labels for broad exclusions, while still specifying certain applications, that would otherwise be ignored, for updates using the `Optional` label. 
 
 With this approach, App Auto-Patch empowers you to strike a balance between enforcing essential software installations, preserving specific configurations, and selectively updating non-essential software as needed. 
+
+## Reset Labels
+If you need to clear out any labels stored in the local configuration profile, you can use the `--reset-labels` command line trigger. 
