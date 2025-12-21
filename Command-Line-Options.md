@@ -127,6 +127,12 @@ This page contains a list of all available command line options. More specific d
 **Command option example:**\
 `--required-labels="desktoppr dockutil nudgesuite"`
 
+## --reset-labels
+* Clears any saved labels in the local configuration profile
+* Data Type: trigger only\
+
+**Command option example:**\
+`--reset-labels`
 
 ## --webhook-url-slack=
 * The Slack Webhook URL to use if `WebhookFeature` is set to TRUE
