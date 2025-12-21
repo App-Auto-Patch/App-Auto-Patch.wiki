@@ -10,6 +10,7 @@
 * [Monthly Patching Cadence](Monthly-Patching-Cadence)
 
 ## Configuration
+* [Version Comparison Methods](Version-Comparison-Methods)
 * [Configure Settings](Configure-Settings)
 * [Populating App Labels](Populating-App-Labels)
 * [Command Line Options/Triggers](Command-Line-Options)
