@@ -31,7 +31,8 @@ Configuration profile example:<br />
 
 
 ## Disable Automatic Relaunch
-Disable the automatic relaunch of `AAP` after the current workflow successfully completes.
+Disable the automatic relaunch of `AAP` after the current workflow successfully completes.\
+This also prevents the relaunch of `AAP` after the initial install, allowing you to perform an install without scanning for app updates.
 
 Command option example:<br />
 `--workflow-disable-relaunch`
