@@ -84,6 +84,13 @@ This page contains a list of all available command line options. More specific d
 **Command option disable example:**\
 `--deferral-timer-workflow-relaunch=X`
 
+## --dialog-icon-option=
+* Sets a custom icon for specific dialogs, such as the deferral dialog
+* Data Type: String
+
+**Command option example:**\
+`--dialog-icon-option=filepath|URL`
+
 ## --ignored-labels="label1 label2"
 * A space-separated list of Installomator labels to ignore for the AAP workflow. Supports wilddcards
 * Data Type: String
