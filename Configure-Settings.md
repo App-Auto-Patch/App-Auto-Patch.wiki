@@ -74,6 +74,13 @@ The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The fol
 * Data Type: Integer
 * Example: 1440
 
+### DialogIcon
+* Sets a custom icon for specific dialogs, such as the deferral dialog
+* Data Type: String\
+**Configuration profile example:**\
+`<key>DialogIcon</key>`\
+`<string>Filepath|URL</string>`
+
 ### DialogOnTop
 * Forces the AAP dialogs to stay on top of all other windows
 * Options: [ TRUE | FALSE (default) ]
