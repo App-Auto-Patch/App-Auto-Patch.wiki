@@ -41,6 +41,7 @@ To add dialog elements for additional languages, you can add the following keys 
 * `display_string_deferral_message_01` (Ex: `You can **Defer** the updates or **Continue** to `)
 * `display_string_deferral_message_02` (Ex: `application(s) that require updates:`)
 * `display_string_deferral_unlimited` (Ex: `No deadline date and unlimited deferrals`)
+* `display_string_deferral_selecttitle` (Ex: `Defer updates for:`)
 #### Language for the Deferral Dialog with NO deferrals remaining
 * `display_string_deferraldeadline_button1` (Ex: `Continue`)
 * `display_string_deferraldeadline_button2` (Ex: `Max Deferrals Reached`)
