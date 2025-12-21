@@ -19,9 +19,15 @@ Perfect for situations where certain software should be left untouched by App Au
 # Optional
 
 ### Functionality
-These labels direct App Auto-Patch to update only if the corresponding software is already installed on the computer. 
+These labels direct App Auto-Patch to update only if the corresponding software is already installed on the computer and is not up to date. 
 ### Use Case
-Suited for software that is not mandatory but should be updated when present. For instance, if an app label is set to be optional, if it is installed, App Auto-Patch ensures it stays current. However, if not present, App Auto-Patch simply moves on without intervention. 
+Suited for software that is not mandatory but should be updated when present. The best example use-case is the following:\
+* Adding a specific set of apps to OptionalLabels that you would like to check if installed and needs an update\
+**&**
+* Setting IgnoredLabels to `*` to ignore everything but the labels that are in OptionalLabels
+
+This can be easier if you only want to check for an update a specific set of apps, rather than adding a huge list of IgnoredLabels to the configuration
+
 
 # Priority Rules
 
