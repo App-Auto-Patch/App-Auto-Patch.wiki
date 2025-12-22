@@ -20,8 +20,9 @@ The best way to get started with App Auto-Patch is to test it locally via the co
 * Local Configuration: All settings, options, and information used by App Auto-Patch get stored in a local configuration profile in the install folder. If you are using a Managed configuration, those options get pulled from the Managed profile and are also populated in the local profile. 
   * The default location and filename are `/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatch.plist`
 
-# Logs
-The App Auto Patch script logs all activity. The logs are located at `/Library/Management/AppAutoPatch/logs/`. You can produce detailed logs to assist in troubleshooting by running with `--verbose-mode`. Once done troubleshooting, you can disable verbose mode with `--verbose-mode-off`
+# [Logs](Logs)
+The App Auto Patch script logs all activity. The logs are located at `/Library/Management/AppAutoPatch/logs/aap.log` by default. You can produce detailed logs to assist in troubleshooting by running with `--verbose-mode`. Once done troubleshooting, you can disable verbose mode with `--verbose-mode-off`\
+There is also a persistent one-time verbose log located at `/Library/Management/AppAutoPatch/logs/aap_verbose.log' which always contains the verbose logs from the most recent run, regardless of whether verbose mode is enabled or not. This log is cleared at the beginning of each run
 
 # Managed Login Item Configuration Profile
 For macOS 13 and later, consider deploying a managed login item configuration profile to prevent end-users from disabling the App Auto Patch LaunchDaemon. There is an [Managed-Login-Item-Example-Configuration-Profile](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/App%20Auto-Patch%20Managed%20Login%20Item%20Example.mobileconfig) in the Resources folder
