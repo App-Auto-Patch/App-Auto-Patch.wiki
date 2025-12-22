@@ -2,6 +2,7 @@
 * [Introduction](Home)
 * [Getting Started](Getting-Started)
 * [Installomator Integration](Installomator-Integration)
+* [Logs](Logs)
 
 ## Deferrals
 * [Deferral Behavior](Deferral-Behavior)
