@@ -3,7 +3,7 @@ App Auto-Patch can update to a newer version when one is detected on GitHub. Thi
 ## Managed Configuration
 
 `<key>SelfUpdateEnabled</key>`\
-`<true/> | <false/>`\
+`<true/> | <false/>`
 
 `<key>SelfUpdateFrequency</key>`\
 `<string>daily|weekly|monthly</string>`
