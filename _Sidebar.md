@@ -15,6 +15,7 @@
 * [Configure Settings](Configure-Settings)
 * [Populating App Labels](Populating-App-Labels)
 * [Command Line Options/Triggers](Command-Line-Options)
+* [Self Update Function](Self-Update-Function)
 
 ## Deployment
 * [Getting Started](Getting-Started)
