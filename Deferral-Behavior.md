@@ -1,4 +1,4 @@
-When using the deferral workflow, App Auto-Patch sets a "zero-date", which is the date the patching cadence has started, when the script first runs with deferrals enabled. That zero-date can also be set to a certain day of the week using `PatchWeekStartDay`. AAP will continue attempting to install patches until the user successfully completes patching. At that point, the Patching Completion Status is set to TRUE. This status only resets back to FALSE when the number of days set by DaysUntilReset have lapsed since the zero-date.
+When using the deferral workflow, App Auto-Patch sets a "zero-date", which is the date the patching cadence has started, when the script first runs with deferrals enabled. That zero-date can also be set to a certain day of the week using `PatchWeekStartDay`. AAP will continue attempting to install patches until the user successfully completes the patching process. At that point, the Patching Completion Status is set to TRUE. This status only resets back to FALSE when the number of days set by `DaysUntilReset` has passed since the zero-date.
 
 ## Days Until Reset
 Defines the period in days after which AAP resets the patching status to FALSE.
@@ -8,7 +8,7 @@ Defines the period in days after which AAP resets the patching status to FALSE.
 `<integer>7</integer>`
 
 ## Patch Week Start Day (Optional)
-Specifies the day of the week to set the "zero-date" used in calculating days until reset (1=Monday, 2=Tuesday...7=Sunday). For example, setting PatchWeekStartDay=2 and DaysUntilReset=7 will reset patching status every week on Tuesday
+Specifies the day of the week to set the "zero-date" used in calculating days until reset (1=Monday, 2=Tuesday...7=Sunday). For example, setting PatchWeekStartDay=2 and DaysUntilReset=7 will reset patching status every week on Tuesday.
 `<key>PatchWeekStartDay</key>`<br /> 
 `<integer>2</integer>`
 
