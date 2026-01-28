@@ -80,6 +80,7 @@ The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The fol
 **Configuration profile example:**\
 `<key>DialogIcon</key>`\
 `<string>Filepath|URL</string>`
+![DialigIconExample](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/Icon%20Examples.png)
 
 ### DialogOnTop
 * Forces the AAP dialogs to stay on top of all other windows
