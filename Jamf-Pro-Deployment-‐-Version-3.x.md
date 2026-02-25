@@ -8,7 +8,7 @@ curl -o ~/Downloads/App-Auto-Patch-via-Dialog.zsh https://raw.githubusercontent.
 
 2. Upload the script to Jamf Pro. Since the script can be configured via MDM Config Profile or Command-Line interface, it's not necessary to name the parameters.
 
-3. Create a Configuration Profile to configure settings using the preference domain `xyz.techitout.appAutoPatch`. You can find an example configuration profile with all available options here: [Managed Configuration Profile Example](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/App-Auto-Patch-Managed-Config-xyz.techitout.appAutoPatch.plist)
+3. Create a Configuration Profile to configure settings using the preference domain `xyz.techitout.appAutoPatch`. You can find an example configuration profile with all available options here: [Managed Configuration Profile Example](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/All-Options-Example-DO-NOT-DEPLOY-xyz.techitout.appAutoPatch.mobileconfig)
 
 You can find a list comparing the 2.x and 3.x options for migrating here: [AAP 3.0 Migration Options](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/App-Auto-Patch%203.0.0-Migration-Options.tsv)
 
