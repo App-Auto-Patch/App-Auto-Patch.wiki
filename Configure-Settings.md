@@ -141,7 +141,7 @@ Options: [ Defer | Continue ]
 * Example: `09:00:00`
 
 ### OptionalLabels
-* A space-separated list of optional Installomator labels. Labels in this category are only included if the app exists on the end-users device and will force install even if its the latest version. **Does Not Support Wildcards**
+* A space-separated list of optional Installomator labels. Labels in this category are only included if the app exists on the end-users device and will install if an update is available. **Does Not Support Wildcards**
 * Data Type: String
 * Example: 1password8 adobereaderdc amazonchime apparency firefoxpkg vlc zoom
 
