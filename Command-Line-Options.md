@@ -34,6 +34,33 @@ This page contains a list of all available command line options. More specific d
 `--deadline-count-focus=X`
 * Example: 3
 
+## --deadline-days-focus=
+* The maximum number of days that automatic deferrals are allowed if the system is in Focus/Do Not Disturb or a process has requested the display not sleep. See [Days Deadlines](Days-Deadlines#focus-days-deadline) for more details.
+* Data Type: Integer
+
+**Command option example:**\
+`--deadline-days-focus=5`
+
+**Command option disable example:**\
+`--deadline-days-focus=X`
+
+## --deadline-days-hard=
+* The maximum number of deferral days allowed before showing the deferral deadline dialog. See [Days Deadlines](Days-Deadlines#hard-days-deadline) for more details.
+* Data Type: Integer
+
+**Command option example:**\
+`--deadline-days-hard=5`
+
+**Command option disable example:**\
+`--deadline-days-hard=X`
+
+## --deadline-days-delete-all
+* Deletes all locally set days deadlines, returning to the default behavior of unlimited deferrals. See [Days Deadlines](Days-Deadlines#delete-all-days-deadlines) for more details.
+* Data Type: trigger only
+
+**Command option example:**\
+`--deadline-days-delete-all`
+
 ## --deferral-timer-default=
 * The number of minutes to defer until the next update workflow attempt if a user chooses not to install updates
 * Data Type: Integer
@@ -91,6 +118,16 @@ This page contains a list of all available command line options. More specific d
 
 **Command option example:**\
 `--force-discovery`
+
+## --discovery-frequency=
+* Skips the app-discovery (scanning) phase on subsequent runs within this configurable time window (in hours). See [Discovery Frequency](Workflows#discovery-frequency-version-36) for more details.
+* Data Type: Integer
+
+**Command option example:**\
+`--discovery-frequency=24`
+
+**Command option disable example:**\
+`--discovery-frequency=0`
 
 ## --dialog-icon-option=
 * Sets a custom icon for specific dialogs, such as the deferral dialog
@@ -152,6 +189,14 @@ This page contains a list of all available command line options. More specific d
 `--self-update-frequency=daily|weekly|monthly`
 * Determines how frequently AAP will run a self update check
 
+## --zoom-call-active-check-enabled / --zoom-call-active-check-disabled
+* Enables or disables the [Zoom Call Active Check](Zoom-Call-Active-Check), which skips updating Zoom if the user starts a call after choosing to install updates.
+* Data Type: trigger only
+
+**Command option example:**\
+`--zoom-call-active-check-enabled`\
+`--zoom-call-active-check-disabled`
+
 ## --webhook-url-slack=
 * The Slack Webhook URL to use if `WebhookFeature` is set to TRUE
 * Data Type: String
@@ -208,5 +253,15 @@ Information can be found regarding these triggers throughout the wiki
 ## --workflow-disable-relaunch-off
 
 ## --workflow-install-now
+
+## --workflow-install-now-silent
+
+## --workflow-install-now-patching-status-action-never
+
+## --workflow-install-now-patching-status-action-always
+
+## --workflow-install-now-patching-status-action-success
+
+More detail on the `--workflow-install-now*` triggers can be found on the [Workflows](Workflows) page.
 
 

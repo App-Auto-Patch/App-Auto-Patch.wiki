@@ -21,15 +21,6 @@ In Completely Silent mode, App Auto-Patch operates discretely in the background.
 Users benefit from a seamless and uninterrupted workflow, as App Auto-Patch manages updates without displaying prompts via swiftDialog. This feature is especially advantageous in environments where maintaining productivity and reducing distractions is crucial. 
 
 ### Handling Open Applications via BLOCKING_PROCESS_ACTION
-Installomator's handling of open applications requiring updates is governed by the `BLOCKING_PROCESS_ATION` parameter. This parameter can be configured in the following ways to manage open applications: 
+Installomator's handling of open applications requiring updates is governed by the `BLOCKING_PROCESS_ACTION` parameter, set via the `InstallomatorOptions` managed preference key. In Completely Silent mode, any option that would show a user-facing prompt (`prompt_user`, `prompt_user_then_kill`, `prompt_user_loop`, `tell_user`, `tell_user_then_kill`) has no one to respond to it, so `ignore`, `silent_fail`, or `kill` are typically the most appropriate choices for this mode.
 
-* ignore: Continue the update process even if blocking processes (open applications) are detected.
-* quit: Politely requests the open application to quit to proceed with the update.
-* quit_kill: Makes two polite requests for the application to quit, followed by force termination if necessary. This option is suitable for service applications that do not automatically respawn.
-* silent_fail: Terminates the update script without user interaction or notification if a blocking process is found.
-* prompt_user: (Not applicable in silent mode) Displays a dialog box for each blocking process, allowing the user to choose between updating immediately or delaying the update.
-* prompt_user_then_kill: (Not applicable in silent mode) Similar to Prompt_User, but forcibly terminates the blocking process if the user opts to update immediately.
-* prompt_user_loop: (Not applicable in silent mode) Functions like Prompt_User, but re-prompts the user every hour until action is taken.
-* tell_user: Displays a notification about the update, allowing the user only to quit and continue with the update.
-* tell_user_then_kill: Notifies the user about the update and, if the application does not quit, forcibly terminates it.
-* kill: Forcefully terminates the blocking process without prior notification or the opportunity for the user to save their work.
+See the full, canonical list of `BLOCKING_PROCESS_ACTION` options and their behavior on the [Installomator Integration](Installomator-Integration#blocking-process-action) page.

@@ -23,6 +23,25 @@ Skips the app-discovery (scanning) phase on subsequent runs within a configurabl
 
 You can force discovery to run on the very next run, bypassing the `DiscoveryFrequency` window one time, using the [`--force-discovery`](Command-Line-Options) CLI trigger.
 
+## Update Queue Reporting (Version 3.6+)
+Every time a label is added to the update queue during discovery, App Auto-Patch writes an entry for it to a dedicated report file:
+
+`/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatchReport.plist`
+
+This file tracks every currently-queued (pending) app under an `ItemsToInstall` array, and is intended for third-party reporting or inventory tooling to consume - it's formatted to be compatible with tools that already know how to ingest Munki's `ManagedInstallReport.plist` (e.g. `display_name` and `version_to_install` keys), such as the pattern used by [SupportCompanion's `MunkiApps.swift`](https://github.com/macadmins/SupportCompanion/blob/main/SupportCompanion/Helpers/MunkiApps.swift).
+
+Each entry in `ItemsToInstall` records:
+
+| Key | Description |
+|---|---|
+| `name` | The Installomator label name |
+| `display_name` | The application's display name |
+| `installed_version` | The currently-installed version, if known |
+| `version_to_install` | The new version available |
+| `date_discovered` | Timestamp of when the update was first discovered |
+
+An app's entry is automatically removed from `ItemsToInstall` as soon as it's successfully patched, whether that happens silently (Background Patch Closed Apps) or via user-approved install - so the report always reflects the true, current set of pending updates. The array is fully rebuilt whenever a new discovery pass runs (i.e. it isn't cleared on runs where discovery is skipped due to [Discovery Frequency](#discovery-frequency-version-36)).
+
 ## Workflow Install Now (Self Service)
 After the discovery phase, this workflow will bypass any deferral workflows and will proceed to the installation phase. This is ideal for a self-service policy that can be triggered by running `sudo appautopatch --workflow-install-now`
 
