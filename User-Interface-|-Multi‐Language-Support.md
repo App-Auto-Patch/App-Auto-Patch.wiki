@@ -32,6 +32,11 @@ To add dialog elements for additional languages, you can add the following keys 
 * `display_string_discovery_message` (Ex: `Analyzing installed apps`)
 * `display_string_discovery_action_message` (Ex: `Analyzing`)
 * `display_string_discovery_progress` (Ex: `Scanning`)
+#### Language for the Staging / Background-Patch progress dialog (Version 3.6+)
+Shown under `InteractiveMode 2` while updates are staged (`WorkflowStageUpdates`) and closed apps are silently patched (`WorkflowBackgroundPatchClosedApps`), before the deferral/hard-deadline dialog appears.
+* `display_string_staging_message` (Ex: `Preparing updates`)
+* `display_string_staging_progress` (Ex: `Staging`)
+* `display_string_silent_patch_progress` (Ex: `Installing updates for closed apps`)
 #### Language for the Deferral Dialog with Deferrals
 * `display_string_deferral_button1` (Ex: `Continue`)
 * `display_string_deferral_button2` (Ex: `Defer`)
@@ -42,6 +47,13 @@ To add dialog elements for additional languages, you can add the following keys 
 * `display_string_deferral_message_02` (Ex: `application(s) that require updates:`)
 * `display_string_deferral_unlimited` (Ex: `No deadline date and unlimited deferrals`)
 * `display_string_deferral_selecttitle` (Ex: `Defer updates for:`)
+#### Language for the "Install Now" Confirmation Dialog (Version 3.6+)
+Shown when the user clicks `Install Now` on the deferral dialog, before the install workflow actually proceeds. Timeout is controlled by `DialogTimeoutConfirmInstall`.
+* `display_string_confirminstall_message` (Ex: `Are you sure you want to install updates now? This will close the applications listed.`)
+* `display_string_confirminstall_button1` (Ex: `Yes, Install Now`)
+* `display_string_confirminstall_button2` (Ex: `No, Go Back`)
+* `display_string_confirminstall_countdown` (Ex: `Continuing automatically in`)
+* `display_string_confirminstall_countdown_suffix` (Ex: `seconds…`)
 #### Language for the Deferral Dialog with NO deferrals remaining
 * `display_string_deferraldeadline_button1` (Ex: `Continue`)
 * `display_string_deferraldeadline_button2` (Ex: `Max Deferrals Reached`)

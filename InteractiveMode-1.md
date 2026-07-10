@@ -19,6 +19,9 @@ In this mode, App Auto-Patch discreetly scans the Mac to identify all installed 
 ### User Experience
 Users will not notice the discovery process, as it is designed to run silently without any notifications or prompts. This feature is particularly beneficial for maintaining an uninterrupted work environment. 
 
+## Background Patch Closed Apps (Version 3.6+)
+Immediately after discovery, and before any dialog is shown, App Auto-Patch silently installs updates for any application that isn't currently open (`WorkflowBackgroundPatchClosedApps`, enabled by default). Only applications that are still open and require an update are added to the dialog below - if every pending update can be resolved silently, no dialog appears at all. [Learn more](Workflows#background-patch-closed-apps-version-36).
+
 ## Interactive Update Process
 ### Update Notification
 Once the discovery process is complete, App Auto-Patch presents a list of applications that require updates. This list is displayed in an easy-to-understand dialog, providing users with clear information about which applications are out-of-date. 
@@ -26,7 +29,7 @@ Once the discovery process is complete, App Auto-Patch presents a list of applic
 ![alt text](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/a3c796d9cf67333ea58feb804f9d43059f70c57f/Images/AAP-Patching.png "AAP-Patching")
 
 ### Iterative Update Process
-- Applications to Update: Users are provided a list of applications that need updates. 
+- Applications to Update: Users are provided a list of applications that need updates, showing each app's current and new version underneath its name (Version 3.6+). 
 - Feedback During Updates: As each application is updated, the user receives real-time feedback. This includes information such as the current application being updated, update progress and the status of each application's update.
 - Completion Notification: Upon completion of each update, users are notified, allowing them to keep track of the updates that have been successfully installed. 
 

@@ -1,3 +1,28 @@
+## Background Patch Closed Apps (Version 3.6+)
+Under `InteractiveMode 1` or `2`, `AAP` silently installs updates for any app that isn't currently open, immediately after discovery and before any dialog is shown to the user. Apps that are open are left in the queue and presented to the user as before, via `dialog_install_or_defer` or `dialog_install_hard_deadline`, so they can choose when to close them. If every pending update is resolved silently, no dialog appears at all. `InteractiveMode 0` is unaffected, since it already installs everything silently regardless of whether an app is open.
+
+Under `InteractiveMode 2`, a small progress dialog stays visible while closed apps are silently patched, so users aren't left looking at an empty screen between the discovery dialog closing and the deferral/hard-deadline dialog appearing.
+
+This is enabled by default. If you are not ready for `AAP` to silently patch closed apps, set `WorkflowBackgroundPatchClosedApps` to `FALSE`.
+
+Configuration profile example:<br />
+`<key>WorkflowBackgroundPatchClosedApps</key>`<br />
+`<true/>`
+
+## Update Staging (Version 3.6+)
+Pending updates can be pre-downloaded to a local staging folder before the user is ever prompted, making the actual install nearly instantaneous once approved. Staging always runs first - ahead of Background Patch Closed Apps and the user-facing dialog - and later steps reuse the staged installer instead of downloading it a second time, saving bandwidth. If a subsequent discovery detects a different version than what's already staged, the stale staged file is removed and the newer version is staged in its place.
+
+This is disabled by default.
+
+Command option example:<br />
+`<key>WorkflowStageUpdates</key>`<br />
+`<false/>`
+
+## Discovery Frequency (Version 3.6+)
+Skips the app-discovery (scanning) phase on subsequent runs within a configurable time window (in hours), set via [`DiscoveryFrequency`](Configure-Settings). This is useful when a user defers multiple times in a day - `AAP` won't re-scan every app each time, saving runtime, bandwidth, and system resources. The list of apps that still need updates is preserved across skipped-discovery runs (backed by the `xyz.techitout.appAutoPatchReport.plist` report file), so deferred updates aren't lost.
+
+You can force discovery to run on the very next run, bypassing the `DiscoveryFrequency` window one time, using the [`--force-discovery`](Command-Line-Options) CLI trigger.
+
 ## Workflow Install Now (Self Service)
 After the discovery phase, this workflow will bypass any deferral workflows and will proceed to the installation phase. This is ideal for a self-service policy that can be triggered by running `sudo appautopatch --workflow-install-now`
 

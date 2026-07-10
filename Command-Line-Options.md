@@ -84,6 +84,14 @@ This page contains a list of all available command line options. More specific d
 **Command option disable example:**\
 `--deferral-timer-workflow-relaunch=X`
 
+## --force-discovery
+* Forces the app-discovery (scanning) phase to run immediately on the very next run, even if [`DiscoveryFrequency`](Configure-Settings) hasn't elapsed yet. It's a one-shot trigger: it applies once and then automatically clears itself - including when the run is relaunched via the LaunchDaemon (e.g. triggered remotely through Jamf), so it still takes effect even though the relaunched process doesn't see the original command-line flag.
+* Data Type: trigger only
+* Note: an administrator-disabled discovery workflow (`WorkflowDisableAppDiscovery`) still takes priority - `--force-discovery` only bypasses the `DiscoveryFrequency` wait, not a hard disable.
+
+**Command option example:**\
+`--force-discovery`
+
 ## --dialog-icon-option=
 * Sets a custom icon for specific dialogs, such as the deferral dialog
 * Data Type: String

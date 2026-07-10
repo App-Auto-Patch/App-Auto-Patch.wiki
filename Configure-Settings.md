@@ -29,6 +29,24 @@ The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The fol
 * Data Type: String
 * Example: App Auto-Patch
 
+### BannerImage
+* Displays a custom banner (image, URL, solid colour, or gradient) across the top of the Deferral, Hard Deadline, and Patching dialogs, in place of the plain text title. Uses swiftDialog's `--bannerimage` option under the hood. Leave unset to keep the standard text title. Activating a banner image hides the standard dialog icon, per swiftDialog's own behavior. Not available on the compact discovery-scan or "all apps up to date" mini dialogs, which are too small to display a banner.
+* Data Type: String
+* Example: `/path/to/banner.png` or `https://example.com/banner.png` or `colour=#454657` or `gradient=#000000,#454657`
+
+**Configuration profile example:**\
+`<key>BannerImage</key>`\
+`<string>Filepath|URL|colour=#hex|gradient=colour,colour</string>`
+
+### BannerTitle
+* Text shown inside the banner set by `BannerImage`. Falls back to the app title if left blank.
+* Data Type: String
+* Example: App Auto-Patch
+
+### BannerHeight
+* Overrides swiftDialog's default banner height, in points. Optional; only applies when `BannerImage` is configured.
+* Data Type: Integer
+
 ### ConvertAppsInHomeFolder
 * Remove apps in the '/Users/*' folder and install them to the default path
 * Options [ TRUE (default) | FALSE ]
@@ -97,10 +115,35 @@ The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The fol
 Options: [ Defer | Continue ]
 * Data Type: String
 
+### DialogTimeoutConfirmInstall
+* Time in seconds given to the user to respond to the "Install Now" confirmation prompt shown when they click `Install Now` on the deferral dialog. If the timer runs out without a response, `AAP` proceeds with the install by default. This confirmation only applies to the deferral dialog - the hard-deadline dialog is unaffected, since it offers no choice to begin with.
+* Data Type: Integer
+* Default: 15
+* Example: 15
+
+### DiscoveryFrequency
+* Skips the app-discovery (scanning) phase on subsequent runs within this configurable time window (in hours). Useful when a user defers multiple times in a day - `AAP` won't re-scan every app each time, saving runtime, bandwidth, and system resources. Set to `0` (default) to always run discovery. Can be bypassed for a single run using the [`--force-discovery`](Command-Line-Options) CLI trigger.
+* Data Type: Integer
+* Default: 0 (always run discovery)
+* Example: 24
+
+**Configuration profile example:**\
+`<key>DiscoveryFrequency</key>`\
+`<integer>24</integer>`
+
 ### IgnoreAppsInHomeFolder
 * Ignore apps found in '/Users/*'. If an update is found in '/Users/*' and variable is set to `false`, the app will be updated into the application's default path
 * Options: [ TRUE | FALSE (default) ]
 * Data Type: String
+
+### IgnoreDNDApps
+* A comma-separated list of app names to exclude from Focus/Do-Not-Disturb display-sleep-assertion detection. Useful for background utilities that permanently hold a display assertion (e.g. Logi Options+, Amphetamine) so they don't indefinitely block interactive patching from proceeding. App names must match exactly as reported by macOS (including spaces).
+* Data Type: String
+* Example: Logi Options+,Amphetamine
+
+**Configuration profile example:**\
+`<key>IgnoreDNDApps</key>`\
+`<string>App1,App2,App3</string>`
 
 ### IgnoredLabels
 * A space-separated list of Installomator labels to ignore for the AAP workflow. Supports wilddcards
@@ -220,6 +263,17 @@ Options: [ Defer | Continue ]
 * Data Type: String
 * Example: https://webhook.teams.com/YourTeamsWebhookURL
 
+### WorkflowBackgroundPatchClosedApps
+* Under `InteractiveMode` `1` or `2`, silently installs updates for any app that isn't currently open, immediately after discovery and before any dialog is shown to the user. Apps that are open are left in the queue and presented to the user as before, so they can choose when to close them. If every pending update is resolved silently, no dialog appears at all. `InteractiveMode 0` is unaffected - it already installs everything silently regardless of whether an app is open.
+* Options: [ TRUE (default) | FALSE ]
+* Data Type: Boolean
+
+**⚠️ Note:** This key is enabled by default. If you are not ready for `AAP` to silently patch closed apps, explicitly set this key to `FALSE`.
+
+**Configuration profile example:**\
+`<key>WorkflowBackgroundPatchClosedApps</key>`\
+`<true/>`
+
 ### WorkflowDisableAppDiscovery
 * Disables the discovery of applications that require patching. If a list of labels from a previous discovery exists, AAP will use that list for the workflow
 * Options: [ TRUE | FALSE ]
@@ -229,3 +283,12 @@ Options: [ Defer | Continue ]
 * Disable the automatic relaunch of AAP after the current workflow successfully completes
 * Options: `<true/>` `<faLse/>`
 * Data Type: bool
+
+### WorkflowStageUpdates
+* Pre-downloads pending updates to a local staging folder before the user is ever prompted, making the actual install nearly instantaneous once approved. Staging always runs first (ahead of `WorkflowBackgroundPatchClosedApps` and the user dialog), and later steps reuse the staged installer instead of downloading it a second time. Outdated or stale staged files are cleaned up automatically.
+* Options: [ TRUE | FALSE (default) ]
+* Data Type: Boolean
+
+**Configuration profile example:**\
+`<key>WorkflowStageUpdates</key>`\
+`<false/>`

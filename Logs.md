@@ -14,5 +14,7 @@ Verbose can be enabled/disabled via the command-line trigger\
 `--verbose-mode | --verbose-mode-off`
 
 ## Persistent One-Time Verbose Log
-This log does not require verbose mode to be enabled. This log will always contain the most recent run's verbose logs. The log is cleared at the beginning of each run. This can be helpful if an issue occurs that you need to troubleshoot, but did not have verbose mode enabled.\
+This log does not require verbose mode to be enabled. This log will always contain the most recent run's verbose logs. This can be helpful if an issue occurs that you need to troubleshoot, but did not have verbose mode enabled.\
 Default: `/Library/Management/AppAutoPatch/logs/aap_verbose.log`
+
+As of Version 3.6.0, this log is no longer cleared at the beginning of every run. Instead, it's archived (matching the existing rotation behavior of the main log) once it grows past `appAutoPatchVerboseLogArchiveSize` (default: 10,000 bytes), with archives stored in `logs-verbose-archive` and capped at 10 files to prevent unbounded disk usage.
