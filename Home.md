@@ -18,6 +18,19 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * AAP uses Installomator to inventory installed applications and patch them
 * Customized options to ignore installomator labels, require them whether or not the app is installed, or force update only if installed
 
+## New in 3.6.0
+* [Background Patch Closed Apps](Workflows#background-patch-closed-apps-version-36) - Silently install updates for closed apps immediately after discovery, before any dialog is shown
+* [Update Staging](Workflows#update-staging-version-36) - Pre-download pending updates so installs are nearly instantaneous once approved
+* [Discovery Frequency](Configure-Settings#discoveryfrequency) - Skip re-scanning installed apps within a configurable time window, with a [`--force-discovery`](Command-Line-Options#--force-discovery) CLI trigger to bypass it
+* [Ignore DND Apps](Configure-Settings#ignorednndapps) - Exclude specific apps from Focus/Do-Not-Disturb display-sleep-assertion detection
+* [Banner Image Support](Configure-Settings#bannerimage) - Show a custom banner image, URL, colour, or gradient at the top of dialogs in place of the plain text title
+* ["Install Now" Confirmation](InteractiveMode-2#install-now-confirmation-version-36) - A confirmation prompt (with its own countdown) before the deferral dialog's "Install Now" button triggers the install workflow
+* [Version Details in Patch Dialogs](InteractiveMode-1#interactive-update-process) - See each app's current and new version underneath its name in the deferral/hard-deadline dialogs
+* Update Queue Reporting - A new `xyz.techitout.appAutoPatchReport.plist` report tracks currently-queued apps in a Munki-style `ItemsToInstall` array for third-party reporting/inventory tools
+* [Verbose Log Retention](Logs#persistent-one-time-verbose-log) - The verbose log is now archived instead of cleared every run, matching the main log's rotation behavior
+
+See the [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/CHANGELOG.md) for the full list of 3.6.0 changes and fixes.
+
 ## Requirements
 
 Although App Auto-Patch can be run completely silently, it is recommended that swiftDialog be installed on computers for end-user dialog. Below is a list of requirements that App Auto-Patch will confirm while starting the script:
