@@ -1,5 +1,19 @@
 # Getting Started with App Auto-Patch Version 3.x and Jamf Pro
 
+App Auto-Patch can be deployed with Jamf Pro one of two ways - see [Deployment Methods](Deployment-Methods) for a full comparison:
+1. **PKG Deployment** - Use the pre-built, signed & notarized `.pkg` installer as long as you don't need to make any customizations directly to the script or its default values.
+2. **Script Deployment** - Deploy/run the `.zsh` script directly. Good for advanced deployments where you need to make customizations to the script or its default values.
+
+## Option 1: PKG Deployment
+
+1. Download the latest `AppAutoPatch-X.X.X.pkg` from the [Releases page](https://github.com/App-Auto-Patch/App-Auto-Patch/releases).
+2. Upload the pkg to Jamf Pro as a **Package**.
+3. Create a policy that installs the package, following the same Trigger/Scope guidance as Option 2, step 4 below.
+
+Continue to step 3 in [Option 2](#option-2-script-deployment) below to create a Configuration Profile - that step is identical regardless of which deployment method you use.
+
+## Option 2: Script Deployment
+
 1. Download the latest App-Auto-Patch-via-Dialog.zsh script to your computer. The latest version can be found here: https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/App-Auto-Patch-via-Dialog.zsh
 * If you'd like to use Terminal to download a copy and save it to your Downloads, open the Terminal application and paste the following command: 
 ```shell

@@ -28,6 +28,7 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * [Version Details in Patch Dialogs](InteractiveMode-1#interactive-update-process) - See each app's current and new version underneath its name in the deferral/hard-deadline dialogs
 * Update Queue Reporting - A new `xyz.techitout.appAutoPatchReport.plist` report tracks currently-queued apps in a Munki-style `ItemsToInstall` array for third-party reporting/inventory tools
 * [Verbose Log Retention](Logs#persistent-one-time-verbose-log) - The verbose log is now archived instead of cleared every run, matching the main log's rotation behavior
+* [PKG Deployment](Deployment-Methods) - A signed & notarized `.pkg` installer is now attached to every release, as an alternative to deploying the raw script
 
 See the [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/CHANGELOG.md) for the full list of 3.6.0 changes and fixes.
 

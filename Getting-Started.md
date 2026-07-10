@@ -1,5 +1,14 @@
 The best way to get started with App Auto-Patch is to test it locally via the command line. This allows you to try different options and view the log as the workflow runs, and enable debug-mode to prevent any app updates from occurring.
 
+# Choose a Deployment Method
+App Auto-Patch can be deployed one of two ways:
+1. **PKG Deployment** - A pre-built, signed & notarized `.pkg` installer, attached to every [GitHub Release](https://github.com/App-Auto-Patch/App-Auto-Patch/releases). Use this as long as you don't need to make any customizations directly to the script or its default values.
+2. **Script Deployment** - The original deployment method: download and deploy/run the `.zsh` script directly. Good for advanced deployments where you need to make customizations to the script or its default values.
+
+See the [Deployment Methods](Deployment-Methods) page for a full explanation of both options, including step-by-step instructions for each.
+
+The steps below use Script Deployment, since it's the quickest way to test AAP locally via the command line.
+
 # Testing App Auto-Patch Locally
 1. Download the main version of AAP from the releases page
 2. Give the downloaded AAP script file the appropriate execute permissions: `sudo chmod a+x ~/Downloads/App-Auto-Patch-via-Dialog.zsh`

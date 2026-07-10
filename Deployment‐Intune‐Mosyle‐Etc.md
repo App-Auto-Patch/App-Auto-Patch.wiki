@@ -6,31 +6,14 @@ Intune and Mosyle handles macOS script execution a little differently which prev
 ## Solution:
 There are multiple ways to handle deploying App Auto-Patch this way:
 
-### Option 1: Use a package to deploy the script to a temporary location and a postinstall script to run the script from the temp location.
+### Option 1: Use the official PKG installer (recommended)
 
-You can use various package building tools. For this example, I used Jamf Composer
+Starting with version 3.6.0, every [GitHub Release](https://github.com/App-Auto-Patch/App-Auto-Patch/releases) includes a ready-to-deploy, signed & notarized `AppAutoPatch-X.X.X.pkg` installer. Since this is a standard package rather than a raw script execution, it sidesteps the Intune/Mosyle script-execution problem described above entirely - no custom packaging or postinstall script required.
 
-* Download the latest App-Auto-Patch script from this repo
-* Copy the script to a temporary folder such as `/var/tmp/AAP`
-* Add the file to the package and set the appropriate permissions
+* Download the latest `AppAutoPatch-X.X.X.pkg` from the [Releases page](https://github.com/App-Auto-Patch/App-Auto-Patch/releases).
+* Deploy it with Intune, Mosyle, or your MDM of choice as a standard macOS package/PKG payload.
 
-![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/359e4ad6766c8653375deb1b5055bcd01c9abb3b/Images/AAP-Installer-Package01.png)
-
-* Add a postinstall script to the package which will set the permissions for the script and execute the AAP script
-
-`#!/bin/zsh --no-rcs`
-
-`# Temporary download folder`\
-`AAP_TEMP="/var/tmp/AAP"`
-
-`#Install App Auto-Patch`\
-`chmod a+x $AAP_TEMP/App-Auto-Patch-via-Dialog.zsh`\
-`$AAP_TEMP/App-Auto-Patch-via-Dialog.zsh --reset-defaults --reset-labels`
-
-![](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/359e4ad6766c8653375deb1b5055bcd01c9abb3b/Images/AAP-Installer-Package02.png)
-
-Build the package and sign if needed. You should be able to use this package to deploy App Auto Patch.
-
+See the [Deployment Methods](Deployment-Methods) page for more details on this option, including its limitations (it's not suitable if you need to customize the script itself or its default values - use Option 2 below instead in that case).
 
 ### Option 2: Use the [AAP-Intune-Installer script](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/AAP-Intune%20MDM%20Configuration/AAP-Intune-Installer.zsh)
 
