@@ -26,7 +26,7 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * [Banner Image Support](Configure-Settings#bannerimage) - Show a custom banner image, URL, colour, or gradient at the top of dialogs in place of the plain text title
 * ["Install Now" Confirmation](InteractiveMode-2#install-now-confirmation-version-36) - A confirmation prompt (with its own countdown) before the deferral dialog's "Install Now" button triggers the install workflow
 * [Version Details in Patch Dialogs](InteractiveMode-1#interactive-update-process) - See each app's current and new version underneath its name in the deferral/hard-deadline dialogs
-* [Update Queue Reporting](Workflows#update-queue-reporting-version-36) - A new `xyz.techitout.appAutoPatchReport.plist` report tracks currently-queued apps in a Munki-style `ItemsToInstall` array for third-party reporting/inventory tools
+* [Update Queue Reporting](Reporting) - A new `xyz.techitout.appAutoPatchReport.plist` report tracks currently-queued apps in a Munki-style `ItemsToInstall` array for third-party reporting/inventory tools, including a [Root3 Support App](https://github.com/root3nl/SupportApp) extension example
 * [Verbose Log Retention](Logs#persistent-one-time-verbose-log) - The verbose log is now archived instead of cleared every run, matching the main log's rotation behavior
 * [PKG Deployment](Deployment-Methods) - A signed & notarized `.pkg` installer is now attached to every release, as an alternative to deploying the raw script
 

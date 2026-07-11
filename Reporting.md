@@ -1,0 +1,78 @@
+# Reporting
+
+App Auto-Patch (Version 3.6+) maintains a dedicated report file tracking every currently-queued (pending) app, intended for consumption by third-party reporting, inventory, or end-user-facing tools.
+
+## The Report PLIST
+
+Every time a label is added to the update queue during discovery, App Auto-Patch writes an entry for it to:
+
+`/Library/Management/AppAutoPatch/xyz.techitout.appAutoPatchReport.plist`
+
+This file tracks every currently-queued app under an `ItemsToInstall` array, formatted to be compatible with tools that already know how to ingest Munki's `ManagedInstallReport.plist` (e.g. `display_name` and `version_to_install` keys), such as the pattern used by [SupportCompanion's `MunkiApps.swift`](https://github.com/macadmins/SupportCompanion/blob/main/SupportCompanion/Helpers/MunkiApps.swift).
+
+Each entry in `ItemsToInstall` records:
+
+| Key | Description |
+|---|---|
+| `name` | The Installomator label name |
+| `display_name` | The application's display name |
+| `installed_version` | The currently-installed version, if known |
+| `version_to_install` | The new version available |
+| `date_discovered` | Timestamp of when the update was first discovered |
+
+An app's entry is automatically removed from `ItemsToInstall` as soon as it's successfully patched, whether that happens silently ([Background Patch Closed Apps](Workflows#background-patch-closed-apps-version-36)) or via user-approved install - so the report always reflects the true, current set of pending updates. The array is fully rebuilt whenever a new discovery pass runs (i.e. it isn't cleared on runs where discovery is skipped due to [Discovery Frequency](Workflows#discovery-frequency-version-36)).
+
+## Root3 Support App Extension Example
+
+App Auto-Patch includes a ready-to-deploy example integration for the [Root3 Support App](https://github.com/root3nl/SupportApp), located in the repo at `Resources/SupportApp-Extension/`. It adds a tile to the Support App showing the number of pending updates - clicking the tile triggers an immediate patch run.
+
+See the Support App wiki for background on the underlying mechanisms these scripts use: [Extensions](https://github.com/root3nl/SupportApp/wiki/Extensions), [Privileged Scripts](https://github.com/root3nl/SupportApp/wiki/Privileged-Scripts), [Configuration](https://github.com/root3nl/SupportApp/wiki/Configuration).
+
+### Scripts
+
+* **`aap_pending_updates.zsh`** - Reads the report PLIST above and counts the entries in `ItemsToInstall`, then writes a display string (e.g. `"3 Updates Pending"` or `"Up to Date"`) and a warning badge flag to the Support App's Extension preference keys (domain `nl.root3.support`). Intended to run via the Extension item's `OnAppearAction`, so the count is refreshed every time the Support App popover appears. Treats a missing report PLIST (e.g. before AAP's first discovery run) as zero pending updates.
+* **`aap_install_now.zsh`** - Runs `appautopatch --workflow-install-now` to trigger an immediate patch run (bypassing any deferral), then re-runs `aap_pending_updates.zsh` to refresh the count once the run completes. Intended as the same Extension item's `PrivilegedScript` `Action`, triggered when the tile is clicked.
+
+Both scripts default to reading/writing against AAP's default install folder (`/Library/Management/AppAutoPatch`) and expect to be deployed together to `/Library/Management/AppAutoPatch/SupportApp/` - both paths are overridable via variables at the top of each script.
+
+### Deployment
+
+1. Deploy both scripts to the same folder on each Mac, owned by `root` with `755` permissions (a Support App Privileged Script requirement).
+2. Add a Support App Configuration Profile (preference domain `nl.root3.support`) containing a single `Extension` item that sets both `OnAppearAction` (refresh the count) and `Action`/`ActionType` (trigger a patch run when clicked) to the script paths above.
+3. **Important:** per Support App's requirements, the `Action` and `OnAppearAction` paths **must** be set via a Configuration Profile - values set locally via `defaults write` (e.g. while testing in Configurator Mode) are not honored for Privileged Scripts.
+
+### Example Configuration Profile snippet
+
+```xml
+<dict>
+    <key>Items</key>
+    <array>
+        <dict>
+            <key>Type</key>
+            <string>Extension</string>
+            <key>ExtensionID</key>
+            <string>aap_pending_updates</string>
+            <key>Title</key>
+            <string>App Updates</string>
+            <key>Subtitle</key>
+            <string>Update Now</string>
+            <key>Symbol</key>
+            <string>waveform.path.ecg</string>
+            <key>ActionType</key>
+            <string>PrivilegedScript</string>
+            <key>Action</key>
+            <string>/Library/Management/AppAutoPatch/SupportApp/aap_install_now.zsh</string>
+            <key>OnAppearAction</key>
+            <string>/Library/Management/AppAutoPatch/SupportApp/aap_pending_updates.zsh</string>
+        </dict>
+    </array>
+</dict>
+```
+
+Combine with the rest of your Support App configuration profile's `Rows` array - see Support App's [Configuration](https://github.com/root3nl/SupportApp/wiki/Configuration#rows) page for the full `Rows`/`Row`/`Items` structure.
+
+### Notes
+
+* `--workflow-install-now` displays all of AAP's normal dialogs to the end user (deferral/hard-deadline, patching progress, etc.), regardless of `InteractiveMode` - it does not patch silently in the background. See [Workflow Install Now](Workflows#workflow-install-now-self-service) for details.
+* Both scripts are self-contained and only need the variables at the top edited if you've customized AAP's install folder or deployed the scripts somewhere other than the suggested default path.
+* The full README, alongside both scripts, is available in the repo at [`Resources/SupportApp-Extension/`](https://github.com/App-Auto-Patch/App-Auto-Patch/tree/main/Resources/SupportApp-Extension).
