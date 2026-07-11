@@ -1,4 +1,4 @@
-## App Auto-Patch 3.0.0
+## App Auto-Patch 3.6.0
 * [Introduction](Home)
 * [Getting Started](Getting-Started)
 * [Installomator Integration](Installomator-Integration)
