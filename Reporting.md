@@ -24,6 +24,8 @@ An app's entry is automatically removed from `ItemsToInstall` as soon as it's su
 
 ## Root3 Support App Extension Example
 
+![alt](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/9112d1cdab79e53c4e5d4276616e41dfa872f762/Images/AAP-Root3%20SupportApp%20Extension.png)
+
 App Auto-Patch includes a ready-to-deploy example integration for the [Root3 Support App](https://github.com/root3nl/SupportApp), located in the repo at `Resources/SupportApp-Extension/`. It adds a tile to the Support App showing the number of pending updates - clicking the tile triggers an immediate patch run.
 
 See the Support App wiki for background on the underlying mechanisms these scripts use: [Extensions](https://github.com/root3nl/SupportApp/wiki/Extensions), [Privileged Scripts](https://github.com/root3nl/SupportApp/wiki/Privileged-Scripts), [Configuration](https://github.com/root3nl/SupportApp/wiki/Configuration).
