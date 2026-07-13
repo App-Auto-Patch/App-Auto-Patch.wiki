@@ -47,6 +47,10 @@ Shown under `InteractiveMode 2` while updates are staged (`WorkflowStageUpdates`
 * `display_string_deferral_message_02` (Ex: `application(s) that require updates:`)
 * `display_string_deferral_unlimited` (Ex: `No deadline date and unlimited deferrals`)
 * `display_string_deferral_selecttitle` (Ex: `Defer updates for:`)
+#### Language for the Current/New Version subtitles (Version 3.6+)
+Shown under each app listed in the deferral and hard deadline dialogs' patch lists.
+* `display_string_version_current` (Ex: `Current Version:`)
+* `display_string_version_new` (Ex: `New Version:`)
 #### Language for the "Install Now" Confirmation Dialog (Version 3.6+)
 Shown when the user clicks `Install Now` on the deferral dialog, before the install workflow actually proceeds. Timeout is controlled by `DialogTimeoutConfirmInstall`.
 * `display_string_confirminstall_message` (Ex: `Are you sure you want to install updates now? This will close the applications listed.`)
