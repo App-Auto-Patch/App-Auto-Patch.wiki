@@ -1,4 +1,4 @@
-Days deadlines allow you to specify the maximum number of days after that the user is allowed to defer after the Patching Start Date. You can set multiple days deadlines with one of each type; focus, and hard.
+Days deadlines allow you to specify the maximum number of days that the user is allowed to defer after the Patching Start Date. You can set multiple days deadlines with one of each type; focus, and hard.
 
 ## Focus Days Deadline
 
