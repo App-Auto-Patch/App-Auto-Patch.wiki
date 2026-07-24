@@ -36,7 +36,7 @@ See the [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/C
 
 Although App Auto-Patch can be run completely silently, it is recommended that swiftDialog be installed on computers for end-user dialog. Below is a list of requirements that App Auto-Patch will confirm while starting the script:
 - Script must be run as root
-- Finder and Dock processes are running (as of Version 3.6.0, AAP waits up to 2 minutes for the Dock to become active before proceeding, ensuring a full user session is established)
+- Finder and Dock processes are running (as of Version 3.6.0, AAP waits up to 2 minutes for the Dock to become active before proceeding, ensuring a full user session is established) - skipped as of 3.6.1 for fully-silent runs (`InteractiveMode 0`, or the `--workflow-install-now-silent` trigger), which are expected to run unattended with no user session ever active (e.g. lab/kiosk Macs)
 - The computer is not logged into a system account
 - Computer is running macOS 12 Monterey or later
 - Dialog is installed, and the minimum required version is met if an interactive level is desired

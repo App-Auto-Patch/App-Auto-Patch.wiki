@@ -217,6 +217,7 @@ Options: [ Defer | Continue ]
 * For the Support Team details that display in the Help Message
 * Data Type: String
 * Example: support@company.com
+* Leave blank, or set to `hide`, to omit this line from the Help Message entirely (as of 3.6.1, leaving it blank/unconfigured has the same effect as `hide` - previously it displayed a placeholder value)
 
 ### SupportTeamName
 * For the Support Team details that display in the Help Message
@@ -227,11 +228,13 @@ Options: [ Defer | Continue ]
 * For the Support Team details that display in the Help Message
 * Data Type: String
 * Example: 555-867-5309
+* Leave blank, or set to `hide`, to omit this line from the Help Message entirely (as of 3.6.1, leaving it blank/unconfigured has the same effect as `hide` - previously it displayed a placeholder value)
 
 ### SupportTeamWebsite
 * For the Support Team details that display in the Help Message
 * Data Type: String
 * Example: support.company.com
+* Leave blank, or set to `hide`, to omit this line from the Help Message entirely (as of 3.6.1, leaving it blank/unconfigured has the same effect as `hide` - previously it displayed a placeholder value)
 
 ### UnattendedExit
 * Deterines if the Dialog should automatically close after completion if there is no response from the end-user
