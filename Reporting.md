@@ -22,6 +22,8 @@ Each entry in `ItemsToInstall` records:
 
 An app's entry is automatically removed from `ItemsToInstall` as soon as it's successfully patched, whether that happens silently ([Background Patch Closed Apps](Workflows#background-patch-closed-apps-version-36)) or via user-approved install - so the report always reflects the true, current set of pending updates. The array is fully rebuilt whenever a new discovery pass runs (i.e. it isn't cleared on runs where discovery is skipped due to [Discovery Frequency](Workflows#discovery-frequency-version-36)).
 
+App Auto-Patch 3.7.0 can refresh this report without patching or prompting. Pair `WorkflowDisableRelaunch=true` with `WorkflowScheduledDiscovery=true`, or run `--workflow-discovery-only` for a one-shot refresh. See [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching).
+
 ## Root3 Support App Extension Example
 
 ![alt](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/9112d1cdab79e53c4e5d4276616e41dfa872f762/Images/AAP-Root3%20SupportApp%20Extension.png)
@@ -36,7 +38,7 @@ See the Support App wiki for background on the underlying mechanisms these scrip
 
 Two options for the tile's `Action` - only one is needed:
 
-* **`aap_pending_apps_dialog.zsh`** - Shows a swiftDialog list of the pending apps first (app icon, name, and a "Current Version → New Version" subtitle for each, read straight from the report PLIST - no fresh discovery scan), with only "Install Now"/"Later" buttons - no deferral timer or menu. "Install Now" kicks off `appautopatch --workflow-install-now` in the background; either button then re-runs `aap_pending_updates.zsh` to refresh the count. If there are zero pending apps when clicked, shows a brief "You're all up to date!" message instead of the list. Reads the same managed/local preferences App Auto-Patch itself uses to build its own dialogs - `DialogIcon`, `UseOverlayIcon`, [Banner Image](End-User-Experience#banner-image-version-36) options, `AppTitle`, `DialogOnTop`, and the existing `display_string_version_current`/`display_string_version_new`/`display_string_there_are`/`display_string_deferral_button2` [language overrides](User-Interface-%7C-Multi%E2%80%90Language-Support) - so its appearance and wording stay consistent with App Auto-Patch's own dialogs. Best if you want end users to see what's pending and have a chance to back out before anything happens.
+* **`aap_pending_apps_dialog.zsh`** - A thin launcher for the main script's `--pending-apps-dialog` workflow. AAP reads the report PLIST (no fresh discovery), shows app icons plus current/new versions, and offers Install Now/Later. Install Now patches exactly the displayed report queue inside the same AAP process and goes directly to the standard installation dialog, skipping redundant staging and background closed-app patching. Later preserves the existing `NextAutoLaunch`. If the report is empty, AAP shows a brief up-to-date message. This is the recommended action when users should review the queue before installing. See [Notifications and Pending Apps](Notifications-and-Pending-Apps#pending-apps-dialog).
 * **`aap_install_now.zsh`** - Skips straight to running `appautopatch --workflow-install-now` (bypassing any deferral), with no pending-apps list or confirmation dialog first, then re-runs `aap_pending_updates.zsh` to refresh the count once the run completes. App Auto-Patch's own patching dialogs (deferral, hard-deadline, progress, etc.) still appear as normal once the workflow starts - see [Notes](#notes) below. Best if you'd rather have the tile act as a single-click "patch now" button.
 
 All scripts default to reading/writing against AAP's default install folder (`/Library/Management/AppAutoPatch`) and expect to be deployed together to `/Library/Management/AppAutoPatch/SupportApp/` - both paths are overridable via variables at the top of each script.
@@ -81,7 +83,7 @@ Combine with the rest of your Support App configuration profile's `Rows` array -
 
 ### Notes
 
-* `--workflow-install-now` displays all of AAP's normal dialogs to the end user (deferral/hard-deadline, patching progress, etc.), regardless of `InteractiveMode` - it does not patch silently in the background. See [Workflow Install Now](Workflows#workflow-install-now-self-service) for details. This also means an app already open when "Install Now" is clicked from `aap_pending_apps_dialog.zsh` will still prompt the user to close it, the same as any other AAP-driven patch run.
-* `aap_pending_apps_dialog.zsh`'s "Later" button text can optionally be customized via a new managed preference key, `display_string_pendingapps_button_later` (added alongside AAP's other `dialogElements` language overrides in the Profile Manifests) - defaults to "Later" if not set. This key isn't used by App Auto-Patch itself, only by this example script.
+* `aap_install_now.zsh` still invokes the broader `--workflow-install-now` workflow. Unlike `--pending-apps-dialog`, that path can run discovery and build the normal workflow queue.
+* The Pending Apps workflow's Later button can be customized with `display_string_pendingapps_button_later` (default `Later`).
 * All scripts are self-contained and only need the variables at the top edited if you've customized AAP's install folder or deployed the scripts somewhere other than the suggested default path.
 * The full README, alongside all scripts, is available in the repo at [`Resources/SupportApp-Extension/`](https://github.com/App-Auto-Patch/App-Auto-Patch/tree/main/Resources/SupportApp-Extension).

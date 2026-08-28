@@ -25,8 +25,59 @@ The banner is **not** shown on the compact discovery-scan dialog or the standalo
 `<key>BannerImage</key>`\
 `<string>Filepath|URL|colour=#hex|gradient=colour,colour</string>`\
 `<key>BannerTitle</key>`\
-`<string>Text to display within the banner (defaults to AppTitle)</string>`\
+`<string>Optional text to display within the banner</string>`\
 `<key>BannerHeight</key>`\
 `<integer>points</integer>`
 
 See [BannerImage, BannerTitle, and BannerHeight](Configure-Settings#bannerimage) on the Configure Settings page for full details on each key.
+
+Leave `BannerTitle` unset when the banner image already contains title text. AAP does not overlay `AppTitle` as a fallback.
+
+## Dock Icon and Quit Behavior (Version 3.7+)
+
+When swiftDialog 3.0 or later is installed, AAP workflow windows appear in the Dock by default:
+
+```xml
+<key>ShowDockIcon</key>
+<true/>
+```
+
+The deferral icon shows the number of pending updates. During installation, the badge counts down as apps complete. Disable it with `ShowDockIcon=false` or `--show-dock-icon-off`.
+
+Quitting a Dock icon does not automatically approve installation:
+
+- **Deferral:** AAP reopens the dialog.
+- **Patching:** The user chooses Show Progress or Continue in Background.
+- **Discovery/staging:** Follows `DialogQuitHandlingDiscoveryStaging` (`PROMPT`, `CONTINUE`, or `STOP`; default `PROMPT`).
+
+Stop is not offered after a hard deadline is due or while Install Now is active. See [Process Recovery](Process-Recovery#discovery-and-staging-dock-quit).
+
+Every interactive AAP window includes the minimize button.
+
+## Banner Notifications (Version 3.7+)
+
+AAP can display non-persistent notifications after silent updates or when apps remain queued. Queued notifications provide Install Now and Dismiss; Install Now opens a review dialog rather than immediately closing applications.
+
+See [Notifications and Pending Apps](Notifications-and-Pending-Apps).
+
+## Pending Apps Dialog (Version 3.7+)
+
+The Pending Apps Dialog lists the current report queue with icons and version details, without waiting for discovery. Install Now proceeds directly to that queue's installation; Later preserves the existing schedule.
+
+Trigger it with:
+
+```shell
+sudo appautopatch --pending-apps-dialog
+```
+
+## Previewing the Deferral Dialog (Version 3.7+)
+
+```shell
+sudo appautopatch --preview-deferral-dialog
+```
+
+This displays sample apps using the current title, banner, icon, language, and sizing preferences. It does not run discovery, install apps, or modify `NextAutoLaunch`.
+
+## Preparation Progress (Version 3.7+)
+
+Under `InteractiveMode 2`, staging and Background Patch Closed Apps use a determinate progress bar. The dialog shows the current app, icon, and queued-app count rather than an indeterminate animation.

@@ -35,6 +35,40 @@ Both `Optional` and `Required` labels take precedence over `Ignored` labels.
 
 This flexibility allows a nuanced control, enabling the use of wildcards in `Ignored` labels for broad exclusions, while still specifying certain applications, that would otherwise be ignored, for updates using the `Optional` label. 
 
+As of 3.7.0, wildcard and array-form label preferences are normalized before use:
+
+- `IgnoredLabels="*"` remains a single wildcard rather than expanding into every Installomator label.
+- Required labels cannot be removed by an ignored wildcard.
+- Parentheses, quotes, and commas from plist array output are not interpreted as label names.
+- Discovery no longer changes shell parsing in a way that can bypass ignored-label checks.
+
+## Excluded Background Labels (Version 3.7+)
+
+`ExcludedBackgroundLabels` is different from `IgnoredLabels`:
+
+| | Ignored Labels | Excluded Background Labels |
+| --- | --- | --- |
+| Discovered and reported | No | Yes |
+| Fully silent/background update | No | No |
+| Interactive Install Now | No | Yes |
+| Hard deadline | No | Yes |
+| Wildcards | Yes | Yes |
+
+Use Excluded Background Labels for apps that should remain visible but require explicit user/admin installation—for example, version-sensitive runtimes such as Java, Node, or Python.
+
+```xml
+<key>ExcludedBackgroundLabels</key>
+<string>amazoncorretto* node python</string>
+```
+
+CLI:
+
+```shell
+sudo appautopatch --excluded-background-labels="amazoncorretto* node python"
+```
+
+`--reset-labels` clears Excluded Background Labels along with Required, Optional, and Ignored labels.
+
 With this approach, App Auto-Patch empowers you to strike a balance between enforcing essential software installations, preserving specific configurations, and selectively updating non-essential software as needed. 
 
 ## Reset Labels

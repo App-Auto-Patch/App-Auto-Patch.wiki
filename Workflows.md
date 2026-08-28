@@ -23,6 +23,20 @@ Skips the app-discovery (scanning) phase on subsequent runs within a configurabl
 
 You can force discovery to run on the very next run, bypassing the `DiscoveryFrequency` window one time, using the [`--force-discovery`](Command-Line-Options) CLI trigger.
 
+## Business Hours (Version 3.7+)
+
+Business Hours defines weekday windows during which interactive discovery, dialogs, and patching are blocked. Optional modes allow discovery only or discovery plus closed-app silent patching. Deferrals and monthly-cadence dates are moved outside the blocked windows.
+
+See [Business Hours](Business-Hours) for configuration, precedence, hard-deadline behavior, and examples.
+
+## Scheduled Discovery Only (Version 3.7+)
+
+Pair `WorkflowDisableRelaunch=true` with `WorkflowScheduledDiscovery=true` to keep discovery, reporting, optional staging, and queued-app notifications scheduled while leaving installations entirely user-driven. The headless workflow does not silently patch, show deferral/deadline UI, or install apps.
+
+Use `--workflow-discovery-only` for an immediate one-shot report refresh that preserves the existing schedule.
+
+See [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching).
+
 ## Update Queue Reporting (Version 3.6+)
 App Auto-Patch maintains a dedicated report file (`xyz.techitout.appAutoPatchReport.plist`) tracking every currently-queued app, intended for third-party reporting/inventory tooling - including a ready-to-deploy [Root3 Support App](https://github.com/root3nl/SupportApp) extension example. See the [Reporting](Reporting) page for full details.
 
@@ -33,6 +47,12 @@ All dialogs will display with this workflow, ignoring the `interactiveMode` sett
 
 Command option example:<br />
 `--workflow-install-now`
+
+## Pending Apps Install Now (Version 3.7+)
+
+`--pending-apps-dialog` displays the existing report queue without discovery. If the user selects Install Now, AAP installs exactly that displayed queue inside the current process, skips redundant staging/background patching, and proceeds directly to the standard installation dialog.
+
+See [Notifications and Pending Apps](Notifications-and-Pending-Apps#pending-apps-dialog).
 
 ## Workflow Install Now Silent (Version 3.2+)
 Similar to the `--workflow-install-now` function, but does not display any dialogs from `App Auto-Patch`. Installomator dialogs will need to be controlled separately via [BLOCKING_PROCESS_ACTION](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/Installomator-Integration#blocking-process-action) using the `InstallomatorOptions` key. 
@@ -76,6 +96,8 @@ As a default, if the AAP workflow completes, `AAP` automatically relaunches ever
 
 While the `--workflow-disable-relaunch` option disables this behavior, you can also adjust the timing of the automatic relaunch via the `--deferral-timer-workflow-relaunch option`.
 
+`WorkflowScheduledDiscovery=true` changes this behavior: interactive/installation relaunch remains disabled, but AAP wakes at `DiscoveryFrequency` intervals for headless inventory refreshes. See [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching).
+
 ## Disable App Discovery
 Can be used to disable the app discovery phase which can be beneficial with testing.
 
@@ -88,3 +110,43 @@ Command option disable example:<br />
 Configuration profile example:<br />
 `<key>WorkflowDisableAppDiscovery</key>`<br />
 `<true/>`
+
+## Pre/Post Patch Scripts (Version 3.7+)
+
+AAP can run one managed script before and/or after Installomator installation work. Example use cases include stopping a service before patching or running `jamf recon` after patching.
+
+For security, hook paths:
+
+- Are accepted from managed preferences only (not CLI or local preferences)
+- Must be absolute paths beneath `/Library/Management/AppAutoPatch/Hooks/`
+- Must point to root-owned executable regular files
+- Cannot be symlinks
+- Cannot be group- or world-writable
+- Are executed directly, never through `eval`
+
+```xml
+<key>PrePatchScript</key>
+<string>/Library/Management/AppAutoPatch/Hooks/pre.sh</string>
+<key>PrePatchScriptFailAction</key>
+<string>ABORT</string>
+<key>PostPatchScript</key>
+<string>/Library/Management/AppAutoPatch/Hooks/post.sh</string>
+<key>PostPatchScriptFailAction</key>
+<string>CONTINUE</string>
+<key>PatchScriptTimeoutSeconds</key>
+<integer>300</integer>
+```
+
+Defaults:
+
+- `PrePatchScriptFailAction`: `ABORT`
+- `PostPatchScriptFailAction`: `CONTINUE`
+- `PatchScriptTimeoutSeconds`: `300`
+
+Each hook runs once per patch run, not once per application.
+
+## Process Recovery (Version 3.7+)
+
+AAP supervises live runs with a PID file and heartbeat. Hung processes can be recovered automatically after `StaleProcessTimeoutSeconds`, and administrators can stop a run with `sudo appautopatch --stop`.
+
+See [Process Recovery](Process-Recovery).

@@ -1,5 +1,7 @@
 When using the deferral workflow, App Auto-Patch sets a "zero-date", which is the date the patching cadence has started, when the script first runs with deferrals enabled. That zero-date can also be set to a certain day of the week using `PatchWeekStartDay`. AAP will continue attempting to install patches until the user successfully completes the patching process. At that point, the Patching Completion Status is set to TRUE. This status only resets back to FALSE when the number of days set by `DaysUntilReset` has passed since the zero-date.
 
+As of 3.7.0, a selected deferral date is moved to the end of an active [Business Hours](Business-Hours) window. Opening and dismissing `--pending-apps-dialog` or `--preview-deferral-dialog` preserves an existing valid `NextAutoLaunch` instead of replacing it.
+
 ## Days Until Reset
 Defines the period in days after which AAP resets the patching status to FALSE.
 

@@ -2,7 +2,7 @@ App Auto-Patch can be configured via command line, your own custom script, or an
 
 # Configure via Command Line or Script
 
-The `AAP` script automatically installs itself and its necessary components anytime it's run from outside its working folder /Library/Management/AppAutoPatch. This installation is acceptable for most administrators so there is not a configurable option to modify this default path. However, because `AAP` is a `bash` script, you can easily modify the `appAutoPatchFolder="/Library/Management/AppAutoPatch"` parameter via any text editor before running or deploying App Auto-Patch.
+The `AAP` script automatically installs itself and its necessary components anytime it's run from outside its working folder `/Library/Management/AppAutoPatch`. This installation is acceptable for most administrators so there is not a configurable option to modify this default path. However, because `AAP` is a zsh script, you can modify the `appAutoPatchFolder="/Library/Management/AppAutoPatch"` parameter via any text editor before running or deploying App Auto-Patch.
 
 After installation, `AAP` maintains a settings file similar to that of a regular application. This means that many `AAP` options passed in via command line or script are automatically saved the first time you use them. For example, you only need to use the `--debug-mode` option once. After that, every time you run `AAP` it remains in debug mode until you disable it. To disable debug mode you use the `--debug-mode-off` option.
 
@@ -39,7 +39,7 @@ The preference domain for App Auto-Patch is `xyz.techitout.appAutoPatch` The fol
 `<string>Filepath|URL|colour=#hex|gradient=colour,colour</string>`
 
 ### BannerTitle
-* Text shown inside the banner set by `BannerImage`. Falls back to the app title if left blank.
+* Optional text shown inside the banner set by `BannerImage`. Leave it unset for no overlaid title—for example, when the image already contains title text.
 * Data Type: String
 * Example: App Auto-Patch
 
@@ -122,9 +122,9 @@ Options: [ Defer | Continue ]
 * Example: 15
 
 ### DiscoveryFrequency
-* Skips the app-discovery (scanning) phase on subsequent runs within this configurable time window (in hours). Useful when a user defers multiple times in a day - `AAP` won't re-scan every app each time, saving runtime, bandwidth, and system resources. Set to `0` (default) to always run discovery. Can be bypassed for a single run using the [`--force-discovery`](Command-Line-Options) CLI trigger.
+* Skips the app-discovery (scanning) phase on subsequent runs within this configurable time window (in hours). Useful when a user defers multiple times in a day - `AAP` won't re-scan every app each time, saving runtime, bandwidth, and system resources. Set to `0` to always run discovery. Can be bypassed for a single run using the [`--force-discovery`](Command-Line-Options) CLI trigger.
 * Data Type: Integer
-* Default: 0 (always run discovery)
+* Default: 24
 * Example: 24
 
 **Configuration profile example:**\
@@ -164,21 +164,21 @@ Options: [ Defer | Continue ]
 * Data Type: Integer
 * Options: 0 (Completely Silent) | 1 (Silent Discovery, Interactive Patching) | 2 (Full Interactive) (default)
 
-### monthly_patching_cadence_enabled
+### MonthlyPatchingCadenceEnabled
 * Determines if Monthly Patching Cadence is enabled [See more info...](Monthly-Patching-Cadence)
 * Data Type: Boolean `<true/> | <false/>`
 
-### monthly_patching_cadence_ordinal_value
+### MonthlyPatchingCadenceOrdinalValue
 * Week of the month you want AAP to be scheduled
 * Data Type: String
 * Options: `first|second|third|fourth|fifth|final`
 
-### monthly_patching_cadence_weekday_index
+### MonthlyPatchingCadenceWeekdayIndex
 * Day of the week you want AAP to be scheduled
 * Data Type: String
 * Options:`sunday|monday|tuesday|wednesday|thursday|friday|saturday`
 
-### monthly_patching_cadence_start_time
+### MonthlyPatchingCadenceStartTime
 * Local time you want AAP to be scheduled
 * Data Type: String
 * Example: `09:00:00`
@@ -284,8 +284,14 @@ Options: [ Defer | Continue ]
 
 ### WorkflowDisableRelaunch
 * Disable the automatic relaunch of AAP after the current workflow successfully completes
-* Options: `<true/>` `<faLse/>`
-* Data Type: bool
+* Options: `<true/>` `<false/>`
+* Data Type: Boolean
+
+### WorkflowScheduledDiscovery
+* When paired with `WorkflowDisableRelaunch=true`, keeps headless discovery/report refreshes scheduled using `DiscoveryFrequency` while suppressing automatic patch prompts and installations. See [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching).
+* Options: `<true/>` `<false/>`
+* Data Type: Boolean
+* Default: `false`
 
 ### WorkflowStageUpdates
 * Pre-downloads pending updates to a local staging folder before the user is ever prompted, making the actual install nearly instantaneous once approved. Staging always runs first (ahead of `WorkflowBackgroundPatchClosedApps` and the user dialog), and later steps reuse the staged installer instead of downloading it a second time. Outdated or stale staged files are cleaned up automatically.
@@ -295,3 +301,102 @@ Options: [ Defer | Continue ]
 **Configuration profile example:**\
 `<key>WorkflowStageUpdates</key>`\
 `<false/>`
+
+# Version 3.7 Settings
+
+### BusinessHours
+* Weekday windows during which interactive discovery, dialogs, and patching are blocked. Format: `DAY:hh:mm-hh:mm`, comma-separated; repeat a day for multiple windows. Empty/unset means always allowed. See [Business Hours](Business-Hours).
+* Data Type: String
+* Example: `MON:09:00-17:00,TUE:09:00-17:00`
+
+### BusinessHoursAllowDiscovery
+* During Business Hours, run discovery and refresh reporting, then exit without dialogs or silent patching.
+* Data Type: Boolean
+* Default: `false`
+
+### BusinessHoursSilentDuring
+* During Business Hours, run discovery and silently patch closed apps; keep open/blocked apps queued and show no dialogs. Takes priority over `BusinessHoursAllowDiscovery`.
+* Data Type: Boolean
+* Default: `false`
+
+### BusinessHoursRespectHardDeadline
+* When true, Business Hours remains enforced after a hard deadline. When false, an overdue hard deadline bypasses Business Hours.
+* Data Type: Boolean
+* Default: `false`
+
+### DialogQuitHandlingDiscoveryStaging
+* Action when a user quits the discovery or staging Dock icon: `PROMPT`, `CONTINUE`, or `STOP`. Stop is unavailable after a hard deadline or during Install Now. See [Process Recovery](Process-Recovery#discovery-and-staging-dock-quit).
+* Data Type: String
+* Default: `PROMPT`
+
+### ExcludedBackgroundLabels
+* Space-separated Installomator labels (wildcards supported) that remain discoverable/reportable but are excluded from fully silent and Background Patch Closed Apps runs. Interactive Install Now and hard deadlines can still update them.
+* Data Type: String
+* Example: `amazoncorretto* node python`
+
+### GitHubAPIAuthEnabled
+* Authenticates requests to `api.github.com` for a higher rate limit. Managed preferences only.
+* Data Type: String (`TRUE` / `FALSE`)
+* Default: `FALSE`
+
+### GitHubAPIToken
+* GitHub personal access token used when `GitHubAPIAuthEnabled` is true. Prefer a fine-grained token with Contents: Read access to repositories AAP queries. Managed preferences only; never copied into the local plist or logs. Startup fails validation if authentication is enabled without a token.
+* Data Type: String
+
+### PatchScriptTimeoutSeconds
+* Maximum runtime for each managed pre/post patch hook.
+* Data Type: Integer
+* Default: `300`
+
+### PostPatchScript
+* Absolute path to a managed post-patch hook under `/Library/Management/AppAutoPatch/Hooks/`. See [Pre/Post Patch Scripts](Workflows#prepost-patch-scripts-version-37).
+* Data Type: String
+
+### PostPatchScriptFailAction
+* Action if the post-patch hook fails or times out: `ABORT` or `CONTINUE`.
+* Data Type: String
+* Default: `CONTINUE`
+
+### PrePatchScript
+* Absolute path to a managed pre-patch hook under `/Library/Management/AppAutoPatch/Hooks/`. See [Pre/Post Patch Scripts](Workflows#prepost-patch-scripts-version-37).
+* Data Type: String
+
+### PrePatchScriptFailAction
+* Action if the pre-patch hook fails or times out: `ABORT` or `CONTINUE`.
+* Data Type: String
+* Default: `ABORT`
+
+### ShowDockIcon
+* Shows AAP workflow windows in the Dock when supported by swiftDialog. Deferral and installation windows display pending/remaining badges.
+* Data Type: Boolean
+* Default: `true`
+
+### ShowNotificationsAll
+* Master switch for all AAP banner-notification types. When true, individual notification keys are ignored. See [Notifications and Pending Apps](Notifications-and-Pending-Apps).
+* Data Type: Boolean
+* Default: `true`
+
+### ShowNotificationsAppsQueued
+* Enables only queued-app notifications when `ShowNotificationsAll=false`.
+* Data Type: Boolean
+* Default: `false`
+
+### ShowNotificationsSilentAndQueued
+* Enables the combined silent-updated/remaining-queued notification when `ShowNotificationsAll=false`.
+* Data Type: Boolean
+* Default: `false`
+
+### ShowNotificationsSilentUpdated
+* Enables silent-update completion notifications when `ShowNotificationsAll=false`.
+* Data Type: Boolean
+* Default: `false`
+
+### SkipPreUpdateVerification
+* Skips the local Gatekeeper (`spctl`) / Team ID check during discovery. Use when intermittent pre-check failures wrongly exclude installed apps; Installomator still performs post-download validation.
+* Data Type: Boolean
+* Default: `false`
+
+### StaleProcessTimeoutSeconds
+* Number of seconds before an unchanged heartbeat is considered stale. `0` disables timeout-based killing; dead/reused PID cleanup still applies. Non-zero values below 300 are raised to 300. See [Process Recovery](Process-Recovery).
+* Data Type: Integer
+* Default: `3600`

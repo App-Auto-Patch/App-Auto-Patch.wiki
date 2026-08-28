@@ -33,6 +33,10 @@ This interactive approach keeps the user informed and engaged during the discove
 ## Background Patch Closed Apps & Update Staging (Version 3.6+)
 Immediately after discovery, App Auto-Patch stages pending updates (`WorkflowStageUpdates`) and silently installs updates for any application that isn't currently open (`WorkflowBackgroundPatchClosedApps`, enabled by default) - both before any further dialog is shown. A small progress dialog stays visible during this step, so you aren't left looking at an empty screen between the discovery dialog closing and the deferral/hard-deadline dialog appearing. Only applications that are still open and require an update are added to the dialog below - if every pending update can be resolved silently, no further dialog appears at all. [Learn more](Workflows#background-patch-closed-apps-version-36).
 
+As of 3.7.0, the preparation dialog uses determinate progress by queued-app count and shows the current app/icon while staging or silently patching. Quitting its Dock icon follows `DialogQuitHandlingDiscoveryStaging`; see [Process Recovery](Process-Recovery#discovery-and-staging-dock-quit).
+
+Apps in `ExcludedBackgroundLabels` are not installed during the background phase but remain available for interactive Install Now or hard-deadline installation.
+
 ## Interactive Update Process
 ### Update Notification
 Once the discovery process is complete, App Auto-Patch presents a list of applications that require updates. This list is displayed in an easy-to-understand dialog, providing users with clear information about which applications are out-of-date. 
@@ -46,6 +50,12 @@ Once the discovery process is complete, App Auto-Patch presents a list of applic
 
 ### Install Now Confirmation (Version 3.6+)
 Clicking `Install Now` on the deferral dialog now shows a small confirmation prompt before proceeding, so you don't accidentally close your apps and trigger installs with a single click. A short countdown (default 15 seconds, set by `DialogTimeoutConfirmInstall`) shows how long you have to respond - if it runs out, App Auto-Patch proceeds with the install by default. Choosing "No, Go Back" returns to the deferral dialog, which picks its own countdown back up right where it left off.
+
+## Dock Icon and Pending Badge (Version 3.7+)
+
+With `ShowDockIcon=true` (default), the deferral window shows the pending count in its Dock badge and the installation window counts down remaining apps. Quitting the deferral Dock icon reopens the dialog rather than approving installation; quitting patch progress offers Show Progress or Continue in Background.
+
+See [End User Experience](End-User-Experience#dock-icon-and-quit-behavior-version-37).
 
 ## User Experience Benefits
 - Enhanced Transparency: Keeping users informed at each step builds trust and clarity. 

@@ -1,7 +1,7 @@
-# App Auto-Patch v3.6.0
+# App Auto-Patch v3.7.0
 
 <!-- markdownlint-disable-next-line first-line-heading no-inline-html -->
-[<img align="left" alt="App Auto Patch" src="https://github.com/robjschroeder/App-Auto-Patch/blob/976797289b43a75a8bdc40553046f47438817695/Images/AAPLogo.png" width="128" />](https://techitout.xyz/app-auto-patch)
+[<img align="left" alt="App Auto Patch" src="https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/AAPLogo.png" width="128" />](https://github.com/App-Auto-Patch/App-Auto-Patch)
 
 ## Introduction
 
@@ -18,25 +18,25 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * AAP uses Installomator to inventory installed applications and patch them
 * Customized options to ignore installomator labels, require them whether or not the app is installed, or force update only if installed
 
-## New in 3.6.0
-* [Background Patch Closed Apps](Workflows#background-patch-closed-apps-version-36) - Silently install updates for closed apps immediately after discovery, before any dialog is shown
-* [Update Staging](Workflows#update-staging-version-36) - Pre-download pending updates so installs are nearly instantaneous once approved
-* [Discovery Frequency](Configure-Settings#discoveryfrequency) - Skip re-scanning installed apps within a configurable time window, with a [`--force-discovery`](Command-Line-Options#--force-discovery) CLI trigger to bypass it
-* [Ignore DND Apps](Configure-Settings#ignorednndapps) - Exclude specific apps from Focus/Do-Not-Disturb display-sleep-assertion detection
-* [Banner Image Support](Configure-Settings#bannerimage) - Show a custom banner image, URL, colour, or gradient at the top of dialogs in place of the plain text title
-* ["Install Now" Confirmation](InteractiveMode-2#install-now-confirmation-version-36) - A confirmation prompt (with its own countdown) before the deferral dialog's "Install Now" button triggers the install workflow
-* [Version Details in Patch Dialogs](InteractiveMode-1#interactive-update-process) - See each app's current and new version underneath its name in the deferral/hard-deadline dialogs
-* [Update Queue Reporting](Reporting) - A new `xyz.techitout.appAutoPatchReport.plist` report tracks currently-queued apps in a Munki-style `ItemsToInstall` array for third-party reporting/inventory tools, including a [Root3 Support App](https://github.com/root3nl/SupportApp) extension example
-* [Verbose Log Retention](Logs#persistent-one-time-verbose-log) - The verbose log is now archived instead of cleared every run, matching the main log's rotation behavior
-* [PKG Deployment](Deployment-Methods) - A signed & notarized `.pkg` installer is now attached to every release, as an alternative to deploying the raw script
+## New in 3.7.0
 
-See the [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/CHANGELOG.md) for the full list of 3.6.0 changes and fixes.
+* [Business Hours](Business-Hours) — Keep interactive discovery, dialogs, and patching outside configured weekday windows, with optional discovery-only or closed-app silent-patching behavior during those windows
+* [Banner Notifications and Pending Apps Dialog](Notifications-and-Pending-Apps) — Notify users about silent/queued updates and let them review the existing queue before installing
+* [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching) — Keep reporting current while automatic patch prompts and installations remain disabled
+* [Dock Icon and Safer Quit Handling](End-User-Experience#dock-icon-and-quit-behavior-version-37) — Show pending/remaining badges and apply predictable behavior when users quit workflow windows
+* [Process Recovery](Process-Recovery) — Recover stale runs, avoid duplicate instances, stop stalled staging downloads, and provide an administrator `--stop` action
+* [Pre/Post Patch Scripts](Workflows#prepost-patch-scripts-version-37) — Run validated, managed hooks around Installomator work
+* [Excluded Background Labels](Populating-App-Labels#excluded-background-labels-version-37) — Keep selected apps discoverable while excluding them from silent/background updates
+* [Cleaner Verbose Logging](Logs#verbose-mode-version-37) — Write verbose output only when requested and keep it out of `aap.log`
+* GitHub API authentication, Mosyle integration, Skip Pre-Update Verification, a deferral-dialog preview trigger, determinate preparation progress, and additional reliability fixes
+
+See [What's New in 3.6.1 through 3.7.0](What's-New-in-3.6.1-through-3.7.0) for the complete upgrade summary, including 3.6.1, 3.6.2, and 3.6.3.
 
 ## Requirements
 
 Although App Auto-Patch can be run completely silently, it is recommended that swiftDialog be installed on computers for end-user dialog. Below is a list of requirements that App Auto-Patch will confirm while starting the script:
 - Script must be run as root
-- Finder and Dock processes are running (as of Version 3.6.0, AAP waits up to 2 minutes for the Dock to become active before proceeding, ensuring a full user session is established) - skipped as of 3.6.1 for fully-silent runs (`InteractiveMode 0`, or the `--workflow-install-now-silent` trigger), which are expected to run unattended with no user session ever active (e.g. lab/kiosk Macs)
+- Interactive workflows use Finder/Dock when a user session is available. Fully silent runs skip this dependency. As of 3.6.3, other runs wait briefly and continue headlessly when no user logs in instead of exiting.
 - The computer is not logged into a system account
 - Computer is running macOS 12 Monterey or later
 - Dialog is installed, and the minimum required version is met if an interactive level is desired
@@ -45,7 +45,7 @@ Although App Auto-Patch can be run completely silently, it is recommended that s
 
 [Getting Started Wiki Page](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/Getting-Started)
 
-[<img alt="App Auto Patch" src="https://github.com/robjschroeder/App-Auto-Patch/blob/6a7ace89d2f4fc6641b1829f04950bbf3401b6f1/Images/AAP-Demo.gif" />](https://techitout.xyz/app-auto-patch)
+[<img alt="App Auto Patch" src="https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/AAP-Demo.gif" />](https://github.com/App-Auto-Patch/App-Auto-Patch)
 
 ## Thank you
 Thank you to everyone who has helped contribute to App Auto-Patch, including but not limited to:

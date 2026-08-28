@@ -19,7 +19,7 @@ The steps below use Script Deployment, since it's the quickest way to test AAP l
 
 # Getting Started Tips
 * When AAP runs, it maintains a settings file similar to a regular application. For example, you only need to use the `--debug-mode` option once. After that, every time you run `sudo appautopatch`, it remains in debug-mode until you disable it via the `--debug-mode-off` option
-* If you need to test deferral options or dialog changes, you can use the `--workflow-disable-app-discovery` trigger in addition to the `--debug-mode` trigger to skip a lengthy discovery phase and test the rest of the workflow.
+* To test deferral appearance without discovery, installation, or schedule changes, use `sudo appautopatch --preview-deferral-dialog`.
 * You can list all possible AAP options by using the `appautopatch --usage` option. You can also open your default browser to this wiki by using the `appautopatch --help`
 * If you want to disable AAP without uninstalling it, use `sudo appautopatch --workflow-disable-relaunch --reset-defaults` in the Terminal.
 * If you want to uninstall AAP, you can do so by running `sudo appautopatch --uninstall`.
@@ -31,7 +31,7 @@ The steps below use Script Deployment, since it's the quickest way to test AAP l
 
 # [Logs](Logs)
 The App Auto Patch script logs all activity. The logs are located at `/Library/Management/AppAutoPatch/logs/aap.log` by default. You can produce detailed logs to assist in troubleshooting by running with `--verbose-mode`. Once done troubleshooting, you can disable verbose mode with `--verbose-mode-off`\
-There is also a persistent one-time verbose log located at `/Library/Management/AppAutoPatch/logs/aap_verbose.log' which always contains the verbose logs from the most recent run, regardless of whether verbose mode is enabled or not. This log is cleared at the beginning of each run
+As of 3.7.0, `/Library/Management/AppAutoPatch/logs/aap_verbose.log` is written only while Verbose Mode is enabled. It contains the full regular + verbose transcript, while `aap.log` always remains regular output only.
 
 # Managed Login Item Configuration Profile
 For macOS 13 and later, consider deploying a managed login item configuration profile to prevent end-users from disabling the App Auto Patch LaunchDaemon. There is an [Managed-Login-Item-Example-Configuration-Profile](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Resources/App%20Auto-Patch%20Managed%20Login%20Item%20Example.mobileconfig) in the Resources folder

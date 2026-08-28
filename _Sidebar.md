@@ -1,5 +1,6 @@
-## App Auto-Patch 3.6.0
+## App Auto-Patch 3.7.0
 * [Introduction](Home)
+* [What's New: 3.6.1–3.7.0](What's-New-in-3.6.1-through-3.7.0)
 * [Getting Started](Getting-Started)
 * [Installomator Integration](Installomator-Integration)
 * [Logs](Logs)
@@ -17,22 +18,26 @@
 * [Populating App Labels](Populating-App-Labels)
 * [Command Line Options/Triggers](Command-Line-Options)
 * [Self Update Function](Self-Update-Function)
+* [Business Hours](Business-Hours)
+* [Process Recovery](Process-Recovery)
 
 ## Deployment
-* [Getting Started](Getting-Started)
 * [Deployment Methods](Deployment-Methods)
 * [Workflows](Workflows)
+* [Scheduled Discovery / User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching)
 * [Jamf Pro Deployment](Jamf-Pro-Deployment-‐-Version-3.x)
 * [Jamf Self Service Example](Jamf-Self-Service‐Version-3.x)
 * [Intune & Mosyle Deployment Example](Deployment‐Intune‐Mosyle‐Etc)
 * [Reporting](Reporting)
+* [Jamf Pro Extension Attributes](Jamf-Pro-Extension-Attributes)
 
 ## End-User Experience
 * [End-User Experience](End-User-Experience)
+  * [Notifications & Pending Apps](Notifications-and-Pending-Apps)
   * [Completely Silent](InteractiveMode-0)
   * [Silent Discovery, Interactive Patching](InteractiveMode-1)
   * [Full Interactive](InteractiveMode-2)
-* [User Interface | Multi-Langauge Support](https://github.com/App-Auto-Patch/App-Auto-Patch/wiki/User-Interface-%7C-Multi%E2%80%90Language-Support)
+* [User Interface | Multi-Language Support](User-Interface-|-Multi‐Language-Support)
 
 ## Support
 * [Support, Feature-Requests, & Issue Reports](Support,-Feature-Requests,-&-Issue-Reports)

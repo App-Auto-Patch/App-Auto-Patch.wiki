@@ -27,3 +27,13 @@ Here is an example of setting up the script in Intune:
 
 Once this script runs on your Macs, it will install App Auto-Patch and start running it based on the settings you have configured. 
 
+## Mosyle integration (Version 3.7+)
+
+Beyond deployment compatibility, AAP 3.7.0 recognizes Mosyle from the enrollment profile's `ServerURL`. When detected, AAP:
+
+- Prefers the Mosyle Self Service icon for dialog overlays when available.
+- Includes a **View in Mosyle** device link in Slack and Teams webhook output.
+- Uses the enrolled MDM console URL, falling back to `https://business.mosyle.com`.
+
+No separate Mosyle-only configuration key is required.
+

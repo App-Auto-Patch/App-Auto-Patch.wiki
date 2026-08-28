@@ -18,10 +18,10 @@ This page contains a list of all available command line options. More specific d
 * Data Type: Integer
 
 **Command option example:**\
-`--deadline-count-focus=3`
+`--deadline-count-hard=3`
 
 **Command option disable example:**\
-`--deadline-count-focus=X`
+`--deadline-count-hard=X`
 
 ## --deadline-count-hard=
 * Number of deferrals allowed by the end-user
@@ -89,7 +89,7 @@ This page contains a list of all available command line options. More specific d
 `--deferral-timer-focus=60`
 
 **Command option disable example:**\
-`--deferral-timer-focuss=X`
+`--deferral-timer-focus=X`
 
 ## --deferral-timer-menu=
 * Allows you to provide multiple deferral time options instead of the default of one day (minutes,minutes,etc...)
@@ -106,7 +106,7 @@ This page contains a list of all available command line options. More specific d
 * Data Type: Integer
 
 **Command option example:**\
-`--deferral-timer-workflow-relaunchs=1440`
+`--deferral-timer-workflow-relaunch=1440`
 
 **Command option disable example:**\
 `--deferral-timer-workflow-relaunch=X`
@@ -209,6 +209,65 @@ This page contains a list of all available command line options. More specific d
 
 **Command option example:**\
 --webhook-url-teams=https://webhook.teams.com/YourTeamsWebhookURL
+
+## Version 3.7 Options and Triggers
+
+### --business-hours=
+Sets blocked weekday windows. See [Business Hours](Business-Hours).
+
+```shell
+--business-hours="MON:09:00-17:00,TUE:09:00-17:00"
+```
+
+### --business-hours-allow-discovery / --business-hours-allow-discovery-off
+Enables or disables discovery/report refreshes during Business Hours without patching or dialogs.
+
+### --business-hours-respect-hard-deadline / --business-hours-respect-hard-deadline-off
+Controls whether Business Hours remains enforced after a hard deadline.
+
+### --business-hours-silent-during / --business-hours-silent-during-off
+Enables or disables discovery plus closed-app silent patching during Business Hours.
+
+### --excluded-background-labels=
+Sets labels that remain discoverable but are excluded from silent/background updates. Wildcards are supported.
+
+```shell
+--excluded-background-labels="amazoncorretto* node python"
+```
+
+### --pending-apps-dialog
+Displays the current report queue without discovery. Install Now patches exactly that queue; Later preserves the existing schedule. See [Notifications and Pending Apps](Notifications-and-Pending-Apps#pending-apps-dialog).
+
+### --preview-deferral-dialog
+Displays the deferral dialog with sample apps for appearance/language testing. Does not discover, patch, or change `NextAutoLaunch`.
+
+### --show-dock-icon / --show-dock-icon-off
+Enables or disables the AAP Dock icon and pending/remaining badges.
+
+### --show-notifications-all / --show-notifications-all-off
+Controls the master notification setting. `--show-notifications` and `--show-notifications-off` are aliases.
+
+### --show-notifications-apps-queued / --show-notifications-apps-queued-off
+Controls queued-app notifications when the master setting is off.
+
+### --show-notifications-silent-and-queued / --show-notifications-silent-and-queued-off
+Controls combined silent-updated/remaining-queued notifications when the master setting is off.
+
+### --show-notifications-silent-updated / --show-notifications-silent-updated-off
+Controls silent-update completion notifications when the master setting is off.
+
+### --skip-pre-update-verification / --skip-pre-update-verification-off
+Controls the local Gatekeeper/Team ID discovery check. Installomator's post-download validation remains active.
+
+### --stop
+Gracefully stops the active AAP process tree and preserves a safe future schedule. Must run as root. See [Process Recovery](Process-Recovery#administrative-stop).
+
+```shell
+sudo appautopatch --stop
+```
+
+### --workflow-discovery-only
+Runs an immediate one-shot headless discovery/report refresh without replacing the existing schedule. See [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching#one-shot-discovery-only-trigger).
 
 
 # Additional Command Line Triggers

@@ -22,6 +22,8 @@ Users will not notice the discovery process, as it is designed to run silently w
 ## Background Patch Closed Apps (Version 3.6+)
 Immediately after discovery, and before any dialog is shown, App Auto-Patch silently installs updates for any application that isn't currently open (`WorkflowBackgroundPatchClosedApps`, enabled by default). Only applications that are still open and require an update are added to the dialog below - if every pending update can be resolved silently, no dialog appears at all. [Learn more](Workflows#background-patch-closed-apps-version-36).
 
+In 3.7.0, apps in `ExcludedBackgroundLabels` remain in discovery/reporting but are not installed during this background phase. A notification can summarize silently updated apps or open apps that remain queued. See [Notifications and Pending Apps](Notifications-and-Pending-Apps).
+
 ## Interactive Update Process
 ### Update Notification
 Once the discovery process is complete, App Auto-Patch presents a list of applications that require updates. This list is displayed in an easy-to-understand dialog, providing users with clear information about which applications are out-of-date. 

@@ -14,6 +14,11 @@ App Auto-Patch can be deployed one of two ways: as a **pre-built, signed & notar
 
 Starting with version 3.6.0, every [GitHub Release](https://github.com/App-Auto-Patch/App-Auto-Patch/releases) includes a ready-to-deploy `AppAutoPatch-X.X.X.pkg` installer as a release asset, built, code-signed, notarized, and stapled automatically by App Auto-Patch's CI pipeline.
 
+Package improvements after 3.6.0:
+
+- **3.6.1:** The distribution declares both Intel and Apple silicon host architectures, so Apple silicon Macs are no longer incorrectly prompted to install Rosetta.
+- **3.6.2:** The package exposes the real short version and full build version instead of `0`, allowing Intune and other MDM systems to compare and replace releases correctly. The package identifier is unchanged, so existing detection rules continue to match.
+
 This is the recommended option **as long as you don't need to make any customizations directly to the script or its default values**.
 
 ### How it works

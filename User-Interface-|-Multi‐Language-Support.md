@@ -36,7 +36,7 @@ To add dialog elements for additional languages, you can add the following keys 
 Shown under `InteractiveMode 2` while updates are staged (`WorkflowStageUpdates`) and closed apps are silently patched (`WorkflowBackgroundPatchClosedApps`), before the deferral/hard-deadline dialog appears.
 * `display_string_staging_message` (Ex: `Preparing updates`)
 * `display_string_staging_progress` (Ex: `Staging`)
-* `display_string_silent_patch_progress` (Ex: `Installing updates for closed apps`)
+* `display_string_silent_patch_progress` (Ex: `Installing`; the app name is appended)
 #### Language for the Deferral Dialog with Deferrals
 * `display_string_deferral_button1` (Ex: `Continue`)
 * `display_string_deferral_button2` (Ex: `Defer`)
@@ -58,6 +58,23 @@ Shown when the user clicks `Install Now` on the deferral dialog, before the inst
 * `display_string_confirminstall_button2` (Ex: `No, Go Back`)
 * `display_string_confirminstall_countdown` (Ex: `Continuing automatically in`)
 * `display_string_confirminstall_countdown_suffix` (Ex: `seconds…`)
+#### Language for the Pending Apps Dialog (Version 3.7+)
+* `display_string_pendingapps_button_later` (Ex: `Later`)
+#### Language for Discovery/Staging Dismissal (Version 3.7+)
+* `display_string_preparationdismissed_message` (Ex: `The App Auto-Patch preparation window was closed. You can keep the workflow running in the background or stop App Auto-Patch until its next scheduled run.`)
+* `display_string_preparationdismissed_button1` (Ex: `Keep Running`)
+* `display_string_preparationdismissed_button2` (Ex: `Stop App Auto-Patch`)
+#### Language for Patching Progress Dismissal (Version 3.7+)
+* `display_string_dialogdismissed_message` (Ex: `The App Auto-Patch window was closed, but updates are still running in the background.`)
+* `display_string_dialogdismissed_button1` (Ex: `Show Progress`)
+* `display_string_dialogdismissed_button2` (Ex: `Continue in Background`)
+#### Language for Banner Notifications (Version 3.7+)
+The `{count}` and `{remaining}` placeholders are replaced at runtime.
+* `display_string_notification_silent_updated` (Ex: `App Auto-Patch has updated {count} application(s) in the background.`)
+* `display_string_notification_apps_queued` (Ex: `{count} application(s) require updates.`)
+* `display_string_notification_silent_and_queued` (Ex: `{count} application(s) were updated in the background. {remaining} open application(s) remain queued.`)
+* `display_string_notification_button_install` (Ex: `Install Now`)
+* `display_string_notification_button_dismiss` (Ex: `Dismiss`)
 #### Language for the Deferral Dialog with NO deferrals remaining
 * `display_string_deferraldeadline_button1` (Ex: `Continue`)
 * `display_string_deferraldeadline_button2` (Ex: `Max Deferrals Reached`)

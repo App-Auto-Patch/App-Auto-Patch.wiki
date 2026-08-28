@@ -2,6 +2,10 @@
 
 When Monthly Patching Cadence is enabled, as soon as patching completes successfully, AAP will automatically schedule the next day configured by the cadence. This will ignore settings configured for `PatchWeekStartDay`. You will want to configure `DaysUntilReset` to match any configured Days or Count deadline. For example, if you have `DaysDeadlineHard` set to 5, `PatchWeekStartDay` should match. 
 
+As of 3.6.1, an early manual run, reinstall, or upgrade no longer replaces an already-correct future monthly date with the ordinary workflow relaunch timer after that cycle has completed.
+
+As of 3.7.0, monthly-cadence launch dates are moved out of configured [Business Hours](Business-Hours).
+
 The following keys will need to be configured:
 
 **Monthly Patching Cadence Enabled:**<br />

@@ -29,6 +29,28 @@ The following are the keys that need to be set for this option:
 * `InstallomatorVersionCustomRepoPath` to the Github Site and Repository name in the following format: `site_name/repo_name`. For example, if my custom fork is located at `https://github.com/TechTrekkie/Installomator`, I would set this key to `techtrekkie/installomator`
 * `InstallomatorVersionCustomBranchName` to the name of the branch you want to use in your custom repo. In my example, I would use `main`
 
+As of 3.6.1, custom branch matching is exact. A similarly named branch (for example `dev-apple-ls` when `apple-ls` is configured) is not selected accidentally.
+
+## Skip Pre-Update Verification (Version 3.7+)
+
+During discovery, AAP normally uses a local Gatekeeper (`spctl`) / Team ID check before adding an installed app to the queue. Some valid installed applications fail that check intermittently and can be excluded even though an update is available.
+
+Enable `SkipPreUpdateVerification` to bypass only this local pre-check:
+
+```xml
+<key>SkipPreUpdateVerification</key>
+<true/>
+```
+
+CLI:
+
+```shell
+sudo appautopatch --skip-pre-update-verification
+sudo appautopatch --skip-pre-update-verification-off
+```
+
+This does not disable Installomator's validation of the downloaded update.
+
 
 
 ## Blocking Process Action
