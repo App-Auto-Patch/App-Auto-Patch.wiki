@@ -14,6 +14,8 @@ Pending updates can be pre-downloaded to a local staging folder before the user 
 
 This is disabled by default.
 
+If Installomator’s `BLOCKING_PROCESS_ACTION` is set to `quit` or `quit_kill`, the installation dialog can still show **Downloading** while Installomator waits about 30 seconds for an open app to quit, even when the installer is already staged. Use `kill` for a more immediate install from a staged download.
+
 Command option example:<br />
 `<key>WorkflowStageUpdates</key>`<br />
 `<false/>`
