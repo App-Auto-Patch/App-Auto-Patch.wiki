@@ -30,7 +30,7 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * [Cleaner Verbose Logging](Logs#verbose-mode-version-37) — Write verbose output only when requested and keep it out of `aap.log`
 * GitHub API authentication, Mosyle integration, Skip Pre-Update Verification, a deferral-dialog preview trigger, determinate preparation progress, and additional reliability fixes
 
-See [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.1-through-3.7.0) for the complete upgrade summary from 3.6.0 through 3.7.0.
+See [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0) for the complete upgrade summary from 3.6.0 through 3.7.0.
 
 ## Requirements
 

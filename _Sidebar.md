@@ -1,6 +1,6 @@
 ## App Auto-Patch 3.7.0
 * [Introduction](Home)
-* [What's New: 3.6.0–3.7.0](What's-New-in-3.6.1-through-3.7.0)
+* [What's New: 3.6.0–3.7.0](What's-New-in-3.6.0-through-3.7.0)
 * [Getting Started](Getting-Started)
 * [Installomator Integration](Installomator-Integration)
 * [Logs](Logs)
