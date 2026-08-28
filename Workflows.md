@@ -145,6 +145,15 @@ Defaults:
 
 Each hook runs once per patch run, not once per application.
 
+Hooks receive these environment variables:
+
+- `AAP_HOOK` (`pre` or `post`)
+- `AAP_VERSION` and `AAP_BUILD`
+- `AAP_SERIAL` and `AAP_COMPUTER_NAME`
+- `AAP_QUEUED_LABELS`
+- `AAP_ERROR_COUNT`
+- `AAP_HOOKS_DIR`
+
 ## Process Recovery (Version 3.7+)
 
 AAP supervises live runs with a PID file and heartbeat. Hung processes can be recovered automatically after `StaleProcessTimeoutSeconds`, and administrators can stop a run with `sudo appautopatch --stop`.

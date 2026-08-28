@@ -250,6 +250,7 @@ Options: [ Defer | Continue ]
 * Toggles swiftDialog to use an overlay icon
 * Options: [ TRUE (default) | FALSE ]
 * Data Type: String
+* As of 3.6.2, AAP validates Jamf Self Service/Self Service+ paths and extracted `.icns` data before use. It falls back to the application's default icon, or renders without an overlay if no valid icon exists. Verbose Mode records each selection step.
 
 ### WebhookFeature
 * Determines if Webhooks are sent when patching is completed

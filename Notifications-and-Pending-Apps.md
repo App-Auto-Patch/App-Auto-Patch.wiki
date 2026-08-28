@@ -53,6 +53,9 @@ CLI options:
 
 `--show-notifications` and `--show-notifications-off` remain aliases for the master setting.
 
+The earlier `ShowNotifications` preference is read as `ShowNotificationsAll`
+for compatibility. A legacy local key is removed after migration.
+
 ### Approving swiftDialog notifications
 
 Deploy a `com.apple.notificationsettings` profile that allows notifications from:
@@ -62,6 +65,8 @@ Deploy a `com.apple.notificationsettings` profile that allows notifications from
 - `au.csiro.dialog` for compatibility with swiftDialog 3.0 and earlier
 
 The notifier helper bundle IDs are used by swiftDialog 3.1 and later.
+When AAP runs from its root LaunchDaemon, it hands notification delivery to the
+logged-in console user's session.
 
 ## Pending Apps Dialog
 

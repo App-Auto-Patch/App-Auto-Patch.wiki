@@ -31,6 +31,8 @@ For an overnight block from Monday 10 p.m. through Tuesday 6 a.m., use:
 ```
 
 An empty or missing `BusinessHours` value means the workflow is always allowed.
+Invalid day names, times, or ranges fail startup validation rather than silently
+using a partial schedule.
 
 CLI:
 
@@ -93,6 +95,8 @@ sudo appautopatch --business-hours-silent-during-off
 
 By default, an overdue hard deadline bypasses Business Hours so enforcement cannot be postponed indefinitely.
 
+Soft and focus deadlines continue to respect Business Hours.
+
 Set `BusinessHoursRespectHardDeadline` to `true` if Business Hours must remain absolute even after the hard deadline:
 
 ```xml
@@ -138,3 +142,10 @@ The following configuration blocks interactive work weekdays from 9 a.m. to 5 p.
 ```
 
 See [Notifications and Pending Apps](Notifications-and-Pending-Apps) for the required notification profile.
+
+## Migration from early 3.7.0 builds
+
+Early 3.7.0 release candidates used `ScheduleWorkflowActive*`, an allow-list
+model that was replaced by the blocked-window `BusinessHours*` settings.
+Recreate those schedules using the inverse Business Hours windows. Legacy local
+`ScheduleWorkflowActive*` keys are removed when managed preferences are applied.

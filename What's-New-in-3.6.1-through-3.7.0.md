@@ -58,6 +58,16 @@ Administrators upgrading from 3.6.0 should review:
 - Array-form label preferences no longer introduce punctuation as fake labels.
 - Local preference reads fall back to the plist when the preferences cache returns an empty value.
 - One-shot Pending Apps and preview workflows preserve an existing `NextAutoLaunch`.
+- Reset Defaults clears pending-apps and discovery-only one-shot state so a
+  previous request cannot unexpectedly resume afterward.
+
+### Migration notes
+
+- Early 3.7.0 release candidates used `ScheduleWorkflowActive*`. Replace those
+  allow-list settings with the inverse `BusinessHours*` blocked windows.
+- Legacy `ShowNotifications` is treated as `ShowNotificationsAll`; the local
+  legacy key is removed after migration.
+- No configuration change is required for `IgnoredLabels="*"`.
 
 ## Version 3.6.3
 
@@ -80,6 +90,8 @@ Administrators upgrading from 3.6.0 should review:
 - Jamf Self Service overlay icons fall back to the app's default icon when no custom icon exists.
 - The release package no longer prompts Apple silicon Macs to install Rosetta.
 - The Jamf schema uses the correct `VersionComparisonMethod` key casing.
+- Successful all-up-to-date runs no longer log errors caused by the obsolete
+  `notice` function or undefined `scriptLog` variable.
 
 ## Related pages
 

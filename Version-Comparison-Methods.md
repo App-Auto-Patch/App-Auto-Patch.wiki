@@ -14,6 +14,20 @@ This uses the original comparison method to check if the currently installed ver
 
 The key is case-sensitive. Use `VersionComparisonMethod` exactly as shown. The Jamf Application & Custom Settings schema was corrected in 3.6.1 after an older lowercase definition caused schema-configured values to be ignored.
 
+## Skip Pre-Update Verification
+
+Before version comparison, AAP normally validates the installed application
+with Gatekeeper (`spctl`) and its Team ID. If a valid app intermittently fails
+that local check and disappears from the queue, 3.7.0 adds:
+
+```xml
+<key>SkipPreUpdateVerification</key>
+<true/>
+```
+
+This skips only the discovery pre-check. Installomator still validates the
+downloaded update. See [Installomator Integration](Installomator-Integration#skip-pre-update-verification-version-37).
+
 ## Version Comparison Installomator Fallback
 Some installomator labels do not have logic available to pull the publicly available version, or the existing logic could fail. In those cases, Installomator Debug mode can be used to download the publicly available version of the app and use the download to determine the version and do the comparison. This can increase runtime depending on the download size and is not always 100% accurate
 
