@@ -33,7 +33,7 @@ Beyond deployment compatibility, AAP 3.7.0 recognizes Mosyle from the enrollment
 
 - Prefers the Mosyle Self Service icon for dialog overlays when available.
 - Includes a **View in Mosyle** device link in Slack and Teams webhook output.
-- Uses the enrolled MDM console URL, falling back to `https://business.mosyle.com`.
+- Maps Business enrollment hosts (`biz-*`) to `https://mybusiness.mosyle.com` and other Mosyle enrollments to `https://my.mosyle.com`. Override with `MosyleConsoleURL` / `--mosyle-console-url=` if your console host differs.
 
-No separate Mosyle-only configuration key is required.
+See [Configure Settings](Configure-Settings#mosyleconsoleurl) for the optional override key.
 

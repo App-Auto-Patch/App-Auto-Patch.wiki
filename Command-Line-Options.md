@@ -210,6 +210,13 @@ This page contains a list of all available command line options. More specific d
 **Command option example:**\
 --webhook-url-teams=https://webhook.teams.com/YourTeamsWebhookURL
 
+## --mosyle-console-url=
+* Optional Mosyle admin console host for Slack/Teams **View in Mosyle** links. Use this when the default Business/Education mapping is wrong for your tenant.
+* Data Type: String
+
+**Command option example:**\
+`--mosyle-console-url=https://mybusiness.mosyle.com`
+
 ## Version 3.7 Options and Triggers
 
 ### --business-hours=

@@ -252,6 +252,16 @@ Options: [ Defer | Continue ]
 * Data Type: String
 * As of 3.6.2, AAP validates Jamf Self Service/Self Service+ paths and extracted `.icns` data before use. It falls back to the application's default icon, or renders without an overlay if no valid icon exists. Verbose Mode records each selection step.
 
+### MosyleConsoleURL
+* Optional override for the Mosyle admin console host used in Slack/Teams **View in Mosyle** device links. The enrollment `ServerURL` on the Mac (for example `https://biz-1234.mosyle.com`) is the MDM check-in endpoint, not the console admins log into.
+* If unset, AAP maps Business enrollments (`biz-*` or `*business.mosyle*`) to `https://mybusiness.mosyle.com` and other Mosyle enrollments to `https://my.mosyle.com` (Manager/Education).
+* Data Type: String
+* Example: https://mybusiness.mosyle.com
+
+**Configuration profile example:**\
+`<key>MosyleConsoleURL</key>`\
+`<string>https://mybusiness.mosyle.com</string>`
+
 ### WebhookFeature
 * Determines if Webhooks are sent when patching is completed
 * Options: [ TRUE | FALSE ]
