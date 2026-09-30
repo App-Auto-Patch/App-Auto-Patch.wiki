@@ -277,6 +277,12 @@ Options: [ Defer | Continue ]
 * Data Type: String
 * Example: https://webhook.teams.com/YourTeamsWebhookURL
 
+### WebhookURLGoogleChat
+* The Google Chat incoming webhook URL to use if `WebhookFeature` is set to `ALL` or `FAILURES`
+* Sends the same status, serial number, user, labels, errors, and MDM device link as the Slack and Teams webhooks
+* Data Type: String
+* Example: https://chat.googleapis.com/v1/spaces/SPACE/messages?key=KEY&token=TOKEN
+
 ### WorkflowBackgroundPatchClosedApps
 * Under `InteractiveMode` `1` or `2`, silently installs updates for any app that isn't currently open, immediately after discovery and before any dialog is shown to the user. Apps that are open are left in the queue and presented to the user as before, so they can choose when to close them. If every pending update is resolved silently, no dialog appears at all. `InteractiveMode 0` is unaffected - it already installs everything silently regardless of whether an app is open.
 * Options: [ TRUE (default) | FALSE ]

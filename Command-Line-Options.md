@@ -210,6 +210,13 @@ This page contains a list of all available command line options. More specific d
 **Command option example:**\
 --webhook-url-teams=https://webhook.teams.com/YourTeamsWebhookURL
 
+## --webhook-url-google-chat=
+* The Google Chat incoming webhook URL to use if `WebhookFeature` is set to `ALL` or `FAILURES`
+* Data Type: String
+
+**Command option example:**\
+`--webhook-url-google-chat=https://chat.googleapis.com/v1/spaces/SPACE/messages?key=KEY&token=TOKEN`
+
 ## --mosyle-console-url=
 * Optional Mosyle admin console host for Slack/Teams **View in Mosyle** links. Use this when the default Business/Education mapping is wrong for your tenant.
 * Data Type: String
