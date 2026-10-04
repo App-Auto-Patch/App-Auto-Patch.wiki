@@ -12,7 +12,7 @@ AAP uses non-persistent swiftDialog banner notifications for three outcomes:
 | Apps Queued | Discovery found updates that remain queued |
 | Silent and Queued | Some apps updated silently and others remain queued |
 
-Queued notifications include **Install Now** and **Dismiss**. Install Now opens the [Pending Apps Dialog](#pending-apps-dialog); it does not immediately close applications.
+Queued notifications include **Install Now** and **Dismiss**. Install Now opens the [Pending Apps Dialog](#pending-apps-dialog). As of 3.7.1, that click no longer stalls after startup: the pending-apps LaunchDaemon starts the dialog without unloading itself.
 
 ### Notification preferences
 

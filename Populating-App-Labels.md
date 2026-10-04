@@ -69,6 +69,23 @@ sudo appautopatch --excluded-background-labels="amazoncorretto* node python"
 
 `--reset-labels` clears Excluded Background Labels along with Required, Optional, and Ignored labels.
 
+## Label names and aliases (Version 3.7.1+)
+
+Configure the fragment filename (`microsoftvisualstudiocode`), not only a name that appears in the label header.
+
+As of 3.7.1, if a configured name has no `labels/<name>.sh` file, AAP reads the case header and stores the filename instead:
+
+| Configured name | Stored filename |
+| --- | --- |
+| `visualstudiocode` | `microsoftvisualstudiocode` |
+| `codex` | `chatgpt` |
+
+This applies to `RequiredLabels`, `OptionalLabels`, `IgnoredLabels`, and `ExcludedBackgroundLabels`. An exact filename still wins. `basictex.sh` exists, so `basictex` stays `basictex` even though another label also lists that name. Wildcards such as `*` are left as written.
+
+Discovery also reads a header that names more than one label on a single line, such as `chatgpt|codex)`. Before 3.7.1 those fragments were skipped with no log entry, so an optional `chatgpt` label was never queued.
+
+`swiftdialog`, `dialog`, and `appautopatch` are added to `IgnoredLabels` automatically. Discovery and background patching do not install those labels. App Auto-Patch itself is updated only by the [self-update check](Self-Update-Function).
+
 With this approach, App Auto-Patch empowers you to strike a balance between enforcing essential software installations, preserving specific configurations, and selectively updating non-essential software as needed. 
 
 ## Reset Labels

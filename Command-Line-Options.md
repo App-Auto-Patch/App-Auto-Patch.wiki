@@ -198,27 +198,27 @@ This page contains a list of all available command line options. More specific d
 `--zoom-call-active-check-disabled`
 
 ## --webhook-url-slack=
-* The Slack Webhook URL to use if `WebhookFeature` is set to TRUE
+* The Slack incoming webhook URL. Used when `WebhookFeature` is `ALL` or `FAILURES`. See [Webhooks](Webhooks).
 * Data Type: String
 
 **Command option example:**\
---webhook-url-slack=https://webhook.slack.com/YourSlackWebhookURL
+--webhook-url-slack=https://hooks.slack.com/services/...
 
 ## --webhook-url-teams=
-* The Teams Webhook URL to use if `WebhookFeature` is set to TRUE
+* The Microsoft Teams incoming webhook URL. Used when `WebhookFeature` is `ALL` or `FAILURES`. See [Webhooks](Webhooks).
 
 **Command option example:**\
---webhook-url-teams=https://webhook.teams.com/YourTeamsWebhookURL
+--webhook-url-teams=https://outlook.office.com/webhook/...
 
 ## --webhook-url-google-chat=
-* The Google Chat incoming webhook URL to use if `WebhookFeature` is set to `ALL` or `FAILURES`
+* The Google Chat incoming webhook URL, added in 3.7.1. Used when `WebhookFeature` is `ALL` or `FAILURES`. See [Webhooks](Webhooks).
 * Data Type: String
 
 **Command option example:**\
 `--webhook-url-google-chat=https://chat.googleapis.com/v1/spaces/SPACE/messages?key=KEY&token=TOKEN`
 
 ## --mosyle-console-url=
-* Optional Mosyle admin console host for Slack/Teams **View in Mosyle** links. Use this when the default Business/Education mapping is wrong for your tenant.
+* Optional Mosyle admin console host for Slack, Teams, and Google Chat **View in Mosyle** links. Use this when the default Business/Education mapping is wrong for your tenant. See [Webhooks](Webhooks#mosyle).
 * Data Type: String
 
 **Command option example:**\
@@ -302,6 +302,7 @@ Information can be found regarding these triggers throughout the wiki
 ## --reset-labels
 
 ## --uninstall
+* Removes App Auto-Patch, including its LaunchDaemons and the install folder. As of 3.7.1, also removes staged downloads in `/private/tmp/AAPStage`. A symlink at that path is removed and is not followed.
 
 ## --usage
 
@@ -312,10 +313,13 @@ Information can be found regarding these triggers throughout the wiki
 ## --version | --vers
 
 ## --webhook-feature-all
+* Send a webhook after every completed patching run. See [Webhooks](Webhooks).
 
 ## --webhook-feature-failures
+* Send a webhook only when the run recorded errors.
 
 ## --webhook-feature-off
+* Do not send webhooks.
 
 ## --workflow-disable-app-discovery
 

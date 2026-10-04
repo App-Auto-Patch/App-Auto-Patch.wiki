@@ -1,4 +1,4 @@
-# App Auto-Patch v3.7.0
+# App Auto-Patch v3.7.1
 
 <!-- markdownlint-disable-next-line first-line-heading no-inline-html -->
 [<img align="left" alt="App Auto Patch" src="https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/AAPLogo.png" width="128" />](https://github.com/App-Auto-Patch/App-Auto-Patch)
@@ -18,6 +18,18 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * AAP uses Installomator to inventory installed applications and patch them
 * Customized options to ignore installomator labels, require them whether or not the app is installed, or force update only if installed
 
+## New in 3.7.1
+
+* [Google Chat webhooks](Webhooks) and corrected Mosyle admin-console links (`WebhookURLGoogleChat`, `MosyleConsoleURL`)
+* Installomator labels with more than one name, such as `chatgpt|codex)`, are discovered. An alias such as `visualstudiocode` is stored as its fragment filename.
+* The `appautopatch` label is left to the self-update check instead of background patching
+* Queued-app banner **Install Now** opens the Pending Apps window again
+* `--uninstall` removes staged downloads in `/private/tmp/AAPStage`
+* A label abort during discovery no longer ends the run, and Setapp copies are ignored
+* Log timestamps use `YYYY-MM-DD HH:MM:SS` on every run
+
+See [What's New in 3.7.1](What's-New-in-3.7.1).
+
 ## New in 3.7.0
 
 * [Business Hours](Business-Hours) — Keep interactive discovery, dialogs, and patching outside configured weekday windows, with optional discovery-only or closed-app silent-patching behavior during those windows
@@ -30,7 +42,7 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * [Cleaner Verbose Logging](Logs#verbose-mode-version-37) — Write verbose output only when requested and keep it out of `aap.log`
 * GitHub API authentication, Mosyle integration, Skip Pre-Update Verification, a deferral-dialog preview trigger, determinate preparation progress, and additional reliability fixes
 
-See [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0) for the complete upgrade summary from 3.6.0 through 3.7.0.
+See [What's New in 3.7.1](What's-New-in-3.7.1) and [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0).
 
 ## Requirements
 

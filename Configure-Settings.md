@@ -253,7 +253,7 @@ Options: [ Defer | Continue ]
 * As of 3.6.2, AAP validates Jamf Self Service/Self Service+ paths and extracted `.icns` data before use. It falls back to the application's default icon, or renders without an overlay if no valid icon exists. Verbose Mode records each selection step.
 
 ### MosyleConsoleURL
-* Optional override for the Mosyle admin console host used in Slack/Teams **View in Mosyle** device links. The enrollment `ServerURL` on the Mac (for example `https://biz-1234.mosyle.com`) is the MDM check-in endpoint, not the console admins log into.
+* Optional override for the Mosyle admin console host used in Slack, Teams, and Google Chat **View in Mosyle** device links. The enrollment `ServerURL` on the Mac (for example `https://biz-1234.mosyle.com`) is the MDM check-in endpoint, not the console admins log into. See [Webhooks](Webhooks#mosyle).
 * If unset, AAP maps Business enrollments (`biz-*` or `*business.mosyle*`) to `https://mybusiness.mosyle.com` and other Mosyle enrollments to `https://my.mosyle.com` (Manager/Education).
 * Data Type: String
 * Example: https://mybusiness.mosyle.com
@@ -263,22 +263,23 @@ Options: [ Defer | Continue ]
 `<string>https://mybusiness.mosyle.com</string>`
 
 ### WebhookFeature
-* Determines if Webhooks are sent when patching is completed
-* Options: [ TRUE | FALSE ]
+* Determines if webhooks are sent when patching completes. See [Webhooks](Webhooks).
+* Options: [ FALSE (default) | ALL | FAILURES ]
+* `ALL` sends after every completed run. `FAILURES` sends only when the run recorded errors.
 * Data Type: String
 
 ### WebhookURLSlack
-* The Slack Webhook URL to use if `WebhookFeature` is set to TRUE
+* Slack incoming webhook URL. Used when `WebhookFeature` is `ALL` or `FAILURES`. See [Webhooks](Webhooks#slack).
 * Data Type: String
-* Example: https://webhook.slack.com/YourSlackWebhookURL
+* Example: https://hooks.slack.com/services/...
 
 ### WebhookURLTeams
-* The Teams Webhook URL to use if `WebhookFeature` is set to TRUE
+* Microsoft Teams incoming webhook URL. Used when `WebhookFeature` is `ALL` or `FAILURES`. See [Webhooks](Webhooks#microsoft-teams).
 * Data Type: String
-* Example: https://webhook.teams.com/YourTeamsWebhookURL
+* Example: https://outlook.office.com/webhook/...
 
 ### WebhookURLGoogleChat
-* The Google Chat incoming webhook URL to use if `WebhookFeature` is set to `ALL` or `FAILURES`
+* Google Chat incoming webhook URL, added in 3.7.1. Used when `WebhookFeature` is `ALL` or `FAILURES`. See [Webhooks](Webhooks#google-chat).
 * Sends the same status, serial number, user, labels, errors, and MDM device link as the Slack and Teams webhooks
 * Data Type: String
 * Example: https://chat.googleapis.com/v1/spaces/SPACE/messages?key=KEY&token=TOKEN

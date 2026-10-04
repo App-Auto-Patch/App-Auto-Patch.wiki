@@ -1,5 +1,7 @@
 # What's New in App Auto-Patch 3.6.0 through 3.7.0
 
+Changes in 3.7.1 are on [What's New in 3.7.1](What's-New-in-3.7.1).
+
 This page summarizes the user-facing changes from **3.6.0 through 3.7.0**. For full implementation history, see the repository's [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/CHANGELOG.md).
 
 ## Before upgrading

@@ -31,6 +31,12 @@ The following are the keys that need to be set for this option:
 
 As of 3.6.1, custom branch matching is exact. A similarly named branch (for example `dev-apple-ls` when `apple-ls` is configured) is not selected accidentally.
 
+## Label filenames (Version 3.7.1+)
+
+Discovery reads Installomator headers that name more than one label on one line, such as `chatgpt|codex)`. A name you configure that is only an alias is stored as the fragment filename. See [Label names and aliases](Populating-App-Labels#label-names-and-aliases-version-371).
+
+Setapp copies under `/Applications/Setapp/` and `/Users/Shared/Apps/Setapp/` are ignored during discovery. A regular copy in `/Applications` is still patched.
+
 ## Skip Pre-Update Verification (Version 3.7+)
 
 During discovery, AAP normally uses a local Gatekeeper (`spctl`) / Team ID check before adding an installed app to the queue. Some valid installed applications fail that check intermittently and can be excluded even though an update is available.
