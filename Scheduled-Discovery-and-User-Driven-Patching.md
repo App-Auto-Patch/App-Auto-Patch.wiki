@@ -24,15 +24,19 @@ At each `DiscoveryFrequency` interval, AAP runs a headless discovery-only workfl
 - Scans applications and refreshes `DiscoveredLabels`
 - Rebuilds the [pending-app report](Reporting)
 - Optionally stages installers when `WorkflowStageUpdates=true`
-- Optionally sends a queued-app notification
+- When `WorkflowBackgroundPatchClosedApps` is enabled (the default), installs updates for apps that are not open. This started in 3.7.2. (#283)
+- Notifies the user about apps updated in the background, apps still queued, or both, using the same notification settings as a normal run
 - Writes the next discovery date and exits
+
+Open or blocked apps, and anything in `ExcludedBackgroundLabels`, stay in the report. The Pending Apps dialog remains the way to install those.
+
+Set `WorkflowBackgroundPatchClosedApps` to `false` to keep the 3.7.0 and 3.7.1 behavior: discover and notify, and do not install anything until the user starts an install.
 
 It does **not**:
 
-- Silently patch closed applications
 - Evaluate focus, deferral, or hard-deadline UI
 - Display discovery, staging, deferral, or patching dialogs
-- Install applications
+- Install applications that are open, unless the user later chooses Install Now
 - Mark the regular patch cycle complete
 
 Explicit user actions still install normally:
@@ -67,7 +71,7 @@ With a value greater than zero, the next discovery is based on that many hours.
 
 ### Business Hours
 
-Discovery-only workflows bypass [Business Hours](Business-Hours) because they are headless and cannot patch or prompt.
+Discovery-only workflows bypass [Business Hours](Business-Hours). As of 3.7.2 they can still patch closed apps when `WorkflowBackgroundPatchClosedApps` is enabled. They do not show a deferral dialog.
 
 ### Update staging
 
