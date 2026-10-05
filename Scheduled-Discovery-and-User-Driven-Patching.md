@@ -24,13 +24,13 @@ At each `DiscoveryFrequency` interval, AAP runs a headless discovery-only workfl
 - Scans applications and refreshes `DiscoveredLabels`
 - Rebuilds the [pending-app report](Reporting)
 - Optionally stages installers when `WorkflowStageUpdates=true`
-- When `WorkflowBackgroundPatchClosedApps` is enabled (the default), installs updates for apps that are not open. This started in 3.7.2. (#283)
+- When `WorkflowDiscoveryOnlyBackgroundPatchClosedApps` is `true`, installs updates for apps that are not open. This started in 3.7.2 and defaults to `false`. (#283)
 - Notifies the user about apps updated in the background, apps still queued, or both, using the same notification settings as a normal run
 - Writes the next discovery date and exits
 
 Open or blocked apps, and anything in `ExcludedBackgroundLabels`, stay in the report. The Pending Apps dialog remains the way to install those.
 
-Set `WorkflowBackgroundPatchClosedApps` to `false` to keep the 3.7.0 and 3.7.1 behavior: discover and notify, and do not install anything until the user starts an install.
+Leave `WorkflowDiscoveryOnlyBackgroundPatchClosedApps` unset or `false` to keep the 3.7.0 and 3.7.1 behavior: discover and notify, and do not install anything until the user starts an install. `WorkflowBackgroundPatchClosedApps` still controls only the normal interactive workflow.
 
 It does **not**:
 
@@ -71,7 +71,18 @@ With a value greater than zero, the next discovery is based on that many hours.
 
 ### Business Hours
 
-Discovery-only workflows bypass [Business Hours](Business-Hours). As of 3.7.2 they can still patch closed apps when `WorkflowBackgroundPatchClosedApps` is enabled. They do not show a deferral dialog.
+Discovery-only workflows bypass [Business Hours](Business-Hours). As of 3.7.2 they can still patch closed apps when `WorkflowDiscoveryOnlyBackgroundPatchClosedApps` is `true`. They do not show a deferral dialog.
+
+### Background patch closed apps (Version 3.7.2)
+
+`WorkflowDiscoveryOnlyBackgroundPatchClosedApps` defaults to `false`. Set it to `true` when a discovery-only run should install updates for apps that are not open:
+
+```xml
+<key>WorkflowDiscoveryOnlyBackgroundPatchClosedApps</key>
+<true/>
+```
+
+Open apps, blocked apps, and `ExcludedBackgroundLabels` stay in the pending-apps report. This key does not change `WorkflowBackgroundPatchClosedApps`.
 
 ### Update staging
 

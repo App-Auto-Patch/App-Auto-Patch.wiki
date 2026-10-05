@@ -311,6 +311,16 @@ Options: [ Defer | Continue ]
 * Data Type: Boolean
 * Default: `false`
 
+### WorkflowDiscoveryOnlyBackgroundPatchClosedApps
+* When `true`, a discovery-only run silently installs updates for apps that are not open. Open apps stay in the pending-apps report. Default `false` keeps discovery-only from installing anything. This does not change `WorkflowBackgroundPatchClosedApps`. See [Scheduled Discovery and User-Driven Patching](Scheduled-Discovery-and-User-Driven-Patching#background-patch-closed-apps-version-372).
+* Options: `<true/>` `<false/>`
+* Data Type: Boolean
+* Default: `false`
+
+**Configuration profile example:**\
+`<key>WorkflowDiscoveryOnlyBackgroundPatchClosedApps</key>`\
+`<true/>`
+
 ### WorkflowStageUpdates
 * Pre-downloads pending updates to a local staging folder before the user is ever prompted, making the actual install nearly instantaneous once approved. Staging always runs first (ahead of `WorkflowBackgroundPatchClosedApps` and the user dialog), and later steps reuse the staged installer instead of downloading it a second time. Outdated or stale staged files are cleaned up automatically.
 * Options: [ TRUE | FALSE (default) ]

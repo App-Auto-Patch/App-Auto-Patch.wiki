@@ -33,7 +33,7 @@ See [Business Hours](Business-Hours) for configuration, precedence, hard-deadlin
 
 ## Scheduled Discovery Only (Version 3.7+)
 
-Pair `WorkflowDisableRelaunch=true` with `WorkflowScheduledDiscovery=true` to keep discovery, reporting, and optional staging scheduled without a deferral dialog. As of 3.7.2, closed apps are patched in the background when `WorkflowBackgroundPatchClosedApps` is enabled. Open apps stay queued for the user. Set that key to `false` to leave every installation user-driven.
+Pair `WorkflowDisableRelaunch=true` with `WorkflowScheduledDiscovery=true` to keep discovery, reporting, and optional staging scheduled without a deferral dialog. As of 3.7.2, set `WorkflowDiscoveryOnlyBackgroundPatchClosedApps=true` to patch closed apps during those runs. The key defaults to `false`, so installations stay user-driven until it is enabled. Open apps stay queued.
 
 Use `--workflow-discovery-only` for an immediate one-shot report refresh that preserves the existing schedule.
 
