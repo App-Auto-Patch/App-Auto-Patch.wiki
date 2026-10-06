@@ -22,7 +22,7 @@ The steps below use Script Deployment, since it's the quickest way to test AAP l
 * To test deferral appearance without discovery, installation, or schedule changes, use `sudo appautopatch --preview-deferral-dialog`.
 * You can list all possible AAP options by using the `appautopatch --usage` option. You can also open your default browser to this wiki by using the `appautopatch --help`
 * If you want to disable AAP without uninstalling it, use `sudo appautopatch --workflow-disable-relaunch --reset-defaults` in the Terminal.
-* If you want to uninstall AAP, you can do so by running `sudo appautopatch --uninstall`. As of 3.7.1 this also removes staged downloads in `/private/tmp/AAPStage`. A symlink at that path is removed and is not followed.
+* If you want to uninstall AAP, you can do so by running `sudo appautopatch --uninstall`. As of 3.7.1 this also removes staged downloads in `/private/tmp/AAPStage`. A symlink at that path is removed and is not followed. As of 3.7.2 it also unloads and removes the `xyz.techitout.aap.pendingAppsDialogTrigger` LaunchDaemon.
 
 # Configuration Profiles
 * Managed Configuration: If you use a managed configuration from your MDM, the configuration profile gets stored in `/Library/Managed Preferences/xyz.techitout.appAutoPatch.plist`

@@ -302,7 +302,7 @@ Information can be found regarding these triggers throughout the wiki
 ## --reset-labels
 
 ## --uninstall
-* Removes App Auto-Patch, including its LaunchDaemons and the install folder. As of 3.7.1, also removes staged downloads in `/private/tmp/AAPStage`. A symlink at that path is removed and is not followed.
+* Removes App Auto-Patch, including its LaunchDaemons and the install folder. As of 3.7.1, also removes staged downloads in `/private/tmp/AAPStage`. A symlink at that path is removed and is not followed. As of 3.7.2, this includes `xyz.techitout.aap.pendingAppsDialogTrigger`.
 
 ## --usage
 
