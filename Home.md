@@ -1,4 +1,4 @@
-# App Auto-Patch v3.7.1
+# App Auto-Patch v3.7.2
 
 <!-- markdownlint-disable-next-line first-line-heading no-inline-html -->
 [<img align="left" alt="App Auto Patch" src="https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/AAPLogo.png" width="128" />](https://github.com/App-Auto-Patch/App-Auto-Patch)
@@ -17,6 +17,14 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * AAP 3.0 is configurable using interactive command line or managed configuration profiles.
 * AAP uses Installomator to inventory installed applications and patch them
 * Customized options to ignore installomator labels, require them whether or not the app is installed, or force update only if installed
+
+## New in 3.7.2
+
+* Discovery-only runs can patch closed apps when `WorkflowDiscoveryOnlyBackgroundPatchClosedApps` is `true`. The default is `false`. Open apps stay queued. [Scheduled Discovery](Scheduled-Discovery-and-User-Driven-Patching#background-patch-closed-apps-version-372)
+* `xyz.techitout.aap` and `xyz.techitout.aap.pendingAppsDialogTrigger` are enabled when launchd has them disabled, and `com.apple.quarantine` is removed from those plists so macOS 27 will load them
+* `--uninstall` also unloads and removes the pending-apps LaunchDaemon
+
+See [What's New in 3.7.2](What's-New-in-3.7.2).
 
 ## New in 3.7.1
 
@@ -42,7 +50,7 @@ See [What's New in 3.7.1](What's-New-in-3.7.1).
 * [Cleaner Verbose Logging](Logs#verbose-mode-version-37) — Write verbose output only when requested and keep it out of `aap.log`
 * GitHub API authentication, Mosyle integration, Skip Pre-Update Verification, a deferral-dialog preview trigger, determinate preparation progress, and additional reliability fixes
 
-See [What's New in 3.7.1](What's-New-in-3.7.1) and [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0).
+See [What's New in 3.7.2](What's-New-in-3.7.2), [What's New in 3.7.1](What's-New-in-3.7.1), and [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0).
 
 ## Requirements
 

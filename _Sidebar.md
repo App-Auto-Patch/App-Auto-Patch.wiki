@@ -1,5 +1,6 @@
-## App Auto-Patch 3.7.1
+## App Auto-Patch 3.7.2
 * [Introduction](Home)
+* [What's New: 3.7.2](What's-New-in-3.7.2)
 * [What's New: 3.7.1](What's-New-in-3.7.1)
 * [What's New: 3.6.0–3.7.0](What's-New-in-3.6.0-through-3.7.0)
 * [Getting Started](Getting-Started)

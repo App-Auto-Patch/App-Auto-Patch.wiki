@@ -1,5 +1,7 @@
 # What's New in App Auto-Patch 3.7.1
 
+Changes in 3.7.2 are on [What's New in 3.7.2](What's-New-in-3.7.2).
+
 This page summarizes the user-facing changes in **3.7.1**. For the full history, see the repository [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/CHANGELOG.md). Earlier releases are on [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0).
 
 There are no new required settings. Existing `IgnoredLabels`, `RequiredLabels`, and `OptionalLabels` values keep working. Two optional keys were added.

@@ -24,6 +24,13 @@ The steps below use Script Deployment, since it's the quickest way to test AAP l
 * If you want to disable AAP without uninstalling it, use `sudo appautopatch --workflow-disable-relaunch --reset-defaults` in the Terminal.
 * If you want to uninstall AAP, you can do so by running `sudo appautopatch --uninstall`. As of 3.7.1 this also removes staged downloads in `/private/tmp/AAPStage`. A symlink at that path is removed and is not followed. As of 3.7.2 it also unloads and removes the `xyz.techitout.aap.pendingAppsDialogTrigger` LaunchDaemon.
 
+# LaunchDaemons
+Install writes `/Library/LaunchDaemons/xyz.techitout.aap.plist` and `/Library/LaunchDaemons/xyz.techitout.aap.pendingAppsDialogTrigger.plist`. As of 3.7.2:
+
+* If launchd has either label set to `disabled`, AAP runs `launchctl enable` before loading it. A disabled override survives a reinstall, and `launchctl bootstrap` otherwise fails with `Bootstrap failed: 5: Input/output error`.
+* `com.apple.quarantine` is removed from those plists and their helper scripts. macOS 27 will not load a LaunchDaemon that still has the quarantine flag.
+* A failed load is written to `aap.log`. Earlier builds discarded the `launchctl` error.
+
 # Configuration Profiles
 * Managed Configuration: If you use a managed configuration from your MDM, the configuration profile gets stored in `/Library/Managed Preferences/xyz.techitout.appAutoPatch.plist`
 * Local Configuration: All settings, options, and information used by App Auto-Patch get stored in a local configuration profile in the install folder. If you are using a Managed configuration, those options get pulled from the Managed profile and are also populated in the local profile. 
