@@ -8,6 +8,8 @@ Default: `/Library/Management/AppAutoPatch/logs/aap.log`
 ### Standard Logging
 A standard set of logging gets stored in the main log which contains information about what takes place during each run
 
+As of 3.7.3, the console-user status lines are written here. Earlier builds checked a log-folder variable that is never set, so a root run printed them to the terminal and left the console user's account details out of the verbose log.
+
 As of 3.7.1, each line starts with a fixed `YYYY-MM-DD HH:MM:SS` timestamp. Earlier builds used a weekday and month abbreviation, which followed the process locale, so the same log could mix German (`Mi. Sep. 16`) and English (`Wed Sep 16`) when one run was a LaunchDaemon and another was started from Terminal.
 
 As of 3.7.0, verbose entries are never written to the main log. This keeps `aap.log` focused on ordinary workflow status even when Verbose Mode is enabled.

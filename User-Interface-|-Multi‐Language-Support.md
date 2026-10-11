@@ -33,7 +33,7 @@ To add dialog elements for additional languages, you can add the following keys 
 * `display_string_discovery_action_message` (Ex: `Analyzing`)
 * `display_string_discovery_progress` (Ex: `Scanning`)
 #### Language for the Staging / Background-Patch progress dialog (Version 3.6+)
-Shown under `InteractiveMode 2` while updates are staged (`WorkflowStageUpdates`) and closed apps are silently patched (`WorkflowBackgroundPatchClosedApps`), before the deferral/hard-deadline dialog appears.
+Shown under `InteractiveMode 2` when `WorkflowStageUpdates` or `WorkflowBackgroundPatchClosedApps` is enabled, before the deferral/hard-deadline dialog appears. As of 3.7.3 it is not shown when both are off.
 * `display_string_staging_message` (Ex: `Preparing updates`)
 * `display_string_staging_progress` (Ex: `Staging`)
 * `display_string_silent_patch_progress` (Ex: `Installing`; the app name is appended)

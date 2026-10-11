@@ -1,5 +1,7 @@
 # What's New in App Auto-Patch 3.7.2
 
+Changes in 3.7.3 are on [What's New in 3.7.3](What's-New-in-3.7.3).
+
 This page summarizes the user-facing changes in **3.7.2**. For the full history, see the repository [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/3.7.2/CHANGELOG.md). Earlier releases are on [What's New in 3.7.1](What's-New-in-3.7.1).
 
 There are no new required settings. Discovery-only runs still do not install anything until `WorkflowDiscoveryOnlyBackgroundPatchClosedApps` is set to `true`.

@@ -1,7 +1,7 @@
 ## Background Patch Closed Apps (Version 3.6+)
 Under `InteractiveMode 1` or `2`, `AAP` silently installs updates for any app that isn't currently open, immediately after discovery and before any dialog is shown to the user. Apps that are open are left in the queue and presented to the user as before, via `dialog_install_or_defer` or `dialog_install_hard_deadline`, so they can choose when to close them. If every pending update is resolved silently, no dialog appears at all. `InteractiveMode 0` is unaffected, since it already installs everything silently regardless of whether an app is open.
 
-Under `InteractiveMode 2`, a small progress dialog stays visible while closed apps are silently patched, so users aren't left looking at an empty screen between the discovery dialog closing and the deferral/hard-deadline dialog appearing.
+Under `InteractiveMode 2`, a small progress dialog stays visible while closed apps are silently patched, so users aren't left looking at an empty screen between the discovery dialog closing and the deferral/hard-deadline dialog appearing. As of 3.7.3 that window opens only when `WorkflowStageUpdates` or `WorkflowBackgroundPatchClosedApps` is enabled. With both off, it is not shown. Pending-apps Install Now still skips it.
 
 This is enabled by default. If you are not ready for `AAP` to silently patch closed apps, set `WorkflowBackgroundPatchClosedApps` to `FALSE`.
 
