@@ -1,4 +1,4 @@
-# App Auto-Patch v3.7.3
+# App Auto-Patch v3.7.4
 
 <!-- markdownlint-disable-next-line first-line-heading no-inline-html -->
 [<img align="left" alt="App Auto Patch" src="https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/AAPLogo.png" width="128" />](https://github.com/App-Auto-Patch/App-Auto-Patch)
@@ -17,6 +17,12 @@ App Auto-Patch integrates local application discovery, Installomator, and user-f
 * AAP 3.0 is configurable using interactive command line or managed configuration profiles.
 * AAP uses Installomator to inventory installed applications and patch them
 * Customized options to ignore installomator labels, require them whether or not the app is installed, or force update only if installed
+
+## New in 3.7.4
+
+* The install list row shows **Closing...** as soon as an open app has to quit, including while a save dialog is open. The wait checks once a second and continues when the app has closed, still allowing up to 30 seconds.
+
+See [What's New in 3.7.4](What's-New-in-3.7.4).
 
 ## New in 3.7.3
 
@@ -58,7 +64,7 @@ See [What's New in 3.7.1](What's-New-in-3.7.1).
 * [Cleaner Verbose Logging](Logs#verbose-mode-version-37) — Write verbose output only when requested and keep it out of `aap.log`
 * GitHub API authentication, Mosyle integration, Skip Pre-Update Verification, a deferral-dialog preview trigger, determinate preparation progress, and additional reliability fixes
 
-See [What's New in 3.7.3](What's-New-in-3.7.3), [What's New in 3.7.2](What's-New-in-3.7.2), [What's New in 3.7.1](What's-New-in-3.7.1), and [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0).
+See [What's New in 3.7.4](What's-New-in-3.7.4), [What's New in 3.7.3](What's-New-in-3.7.3), [What's New in 3.7.2](What's-New-in-3.7.2), [What's New in 3.7.1](What's-New-in-3.7.1), and [What's New in 3.6.0 through 3.7.0](What's-New-in-3.6.0-through-3.7.0).
 
 ## Requirements
 

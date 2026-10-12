@@ -68,13 +68,21 @@ Installomator has a built-in function for handling blocking processes, such as a
 
 * `ignore`: continue even when blocking processes are found.
 * `silent_fail`: Exit script without prompt or installation.
-* `prompt_user`: Show a user dialog for each blocking process found, user can choose "Quit and Update" or "Not Now". When "Quit and Update" is chosen, blocking process will be told to quit. Installomator will wait 30 seconds before checking again in case Save dialogs etc are being responded to. Installomator will abort if quitting after three tries does not succeed. "Not Now" will exit Installomator.
+* `prompt_user`: Show a user dialog for each blocking process found, user can choose "Quit and Update" or "Not Now". When "Quit and Update" is chosen, blocking process will be told to quit. Installomator then waits so Save dialogs can be answered, and aborts if quitting after three tries does not succeed. As of 3.7.4, App Auto-Patch shows **Closing...** on the install row and checks once a second for up to 30 seconds. "Not Now" will exit Installomator. See [Install dialog while an app is closing](#install-dialog-while-an-app-is-closing-version-374).
 * `prompt_user_then_kill`: show a user dialog for each blocking process found, user can choose "Quit and Update" or "Not Now". When "Quit and Update" is chosen, blocking process will be terminated. Installomator will abort if terminating after two tries does not succeed. "Not Now" will exit Installomator.
 * `prompt_user_loop`: Like prompt-user, but clicking "Not Now", will just wait an hour, and then it will ask again. WARNING! It might block the MDM agent on the machine, as the script will not exit, it will pause until the hour has passed, possibly blocking for other management actions in this time.
 * `tell_user`: (Default) User will be showed a notification about the important update, but user is only allowed to Quit and Continue, and then we ask the app to quit. This is default.
 * `tell_user_then_kill`: User will be showed a notification about the important update, but user is only allowed to Quit and Continue. If the quitting fails, the blocking processes will be terminated.
 * `kill`: kill process without prompting or giving the user a chance to save.
 If any process was closed, Installomator will try to open the app again, after the update process is done.
+
+### Install dialog while an app is closing (Version 3.7.4)
+
+As of 3.7.4, App Auto-Patch rewrites the local `Installomator.sh` when it installs or refreshes Installomator. When a blocking app is found, the install list row changes to **Closing...** before the app is told to quit. `tell app to quit` does not return while a save dialog is open, so earlier builds left the row on **Downloading...** for that whole time.
+
+The wait then checks once a second and continues as soon as the app has closed. It still waits up to 30 seconds so a save dialog can be answered. This applies to `quit`, `quit_kill`, `prompt_user`, `prompt_user_then_kill`, `prompt_user_loop`, and `tell_user` / `tell_user_then_kill`. `kill` still closes the app without that wait.
+
+See [What's New in 3.7.4](What's-New-in-3.7.4).
 
 ## Installomator Update Disable
 The AAP script will automatically check to see if there is a newer version of Installomator on GitHub than what currently exists in the `AAP` working folder. If you do not want Installomator to be automatically updated, you can disable it using the `InstallomatorUpdateDisable` key to `TRUE`
