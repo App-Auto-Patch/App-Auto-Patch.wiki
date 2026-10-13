@@ -31,6 +31,8 @@ downloaded update. See [Installomator Integration](Installomator-Integration#ski
 ## Version Comparison Installomator Fallback
 Some installomator labels do not have logic available to pull the publicly available version, or the existing logic could fail. In those cases, Installomator Debug mode can be used to download the publicly available version of the app and use the download to determine the version and do the comparison. This can increase runtime depending on the download size and is not always 100% accurate
 
+As of 3.7.5, a failed version lookup is unknown. The timestamped warning from the helper is not compared, queued, stored, or shown as the new version.
+
 ### Managed Configuration Option
 `<key>VersionComparisonInstallomatorFallback</key>`\
 `<true/> | <false/>`

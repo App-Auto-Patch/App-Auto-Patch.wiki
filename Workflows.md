@@ -5,6 +5,8 @@ Under `InteractiveMode 2`, a small progress dialog stays visible while closed ap
 
 This is enabled by default. If you are not ready for `AAP` to silently patch closed apps, set `WorkflowBackgroundPatchClosedApps` to `FALSE`.
 
+As of 3.7.5, apps that install successfully in this step send their own webhook, listing only those apps. The later user-facing install sends a separate webhook for the apps that succeed in that session. `aap.log` also records the installed version and the version being installed for both steps. [Webhooks](Webhooks#background-and-user-facing-installs-version-375). [Logs](Logs#versions-recorded-at-install-version-375).
+
 Configuration profile example:<br />
 `<key>WorkflowBackgroundPatchClosedApps</key>`<br />
 `<true/>`

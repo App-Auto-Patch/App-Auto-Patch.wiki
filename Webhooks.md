@@ -1,6 +1,8 @@
 # Webhooks
 
-When a patching run finishes, App Auto-Patch can POST a result to Slack, Microsoft Teams, and Google Chat. Each configured URL receives the same run. An empty URL is skipped.
+When patching finishes, App Auto-Patch can POST a result to Slack, Microsoft Teams, and Google Chat. Each configured URL receives the same notice. An empty URL is skipped.
+
+As of 3.7.5, a background patch and a later user-facing install are separate notices. See [Background and user-facing installs](#background-and-user-facing-installs-version-375).
 
 Google Chat support was added in 3.7.1. Slack and Teams have been available since earlier 3.x releases.
 
@@ -11,7 +13,7 @@ Google Chat support was added in 3.7.1. Slack and Teams have been available sinc
 | Value | Behavior |
 | --- | --- |
 | `FALSE` | No webhook is sent. This is the default. |
-| `ALL` | Send after every completed patching run, including a run with no errors. |
+| `ALL` | Send after a successful background patch, and after a completed user-facing install, including a run with no errors. |
 | `FAILURES` | Send only when the run recorded one or more errors. |
 
 ```xml
@@ -27,6 +29,14 @@ sudo appautopatch --webhook-feature-failures
 sudo appautopatch --webhook-feature-off
 ```
 
+## Background and user-facing installs (Version 3.7.5)
+
+A silent background patch sends its own webhook as soon as that step finishes. The status is **Success: Background update(s)**. The label list is only the apps that installed successfully. Apps that were open or failed stay out of that notice.
+
+The completion webhook then lists only the apps that installed successfully in the user-facing session. It does not repeat the background successes. If every queued app was patched in the background, that second notice is not sent.
+
+Both notices use the Slack, Teams, and Google Chat URLs already configured, so they arrive as two messages. `WebhookFeature` set to `FAILURES` still does not send a success notice.
+
 ## What the message contains
 
 Each service gets:
@@ -34,7 +44,7 @@ Each service gets:
 - Status (success or completed with errors)
 - Serial number and model
 - Console user
-- Labels that were patched, and any errors
+- Labels that were patched, and any errors. As of 3.7.5, a background notice lists only apps that installed in the background, and the later notice lists only apps that installed in the user-facing session.
 - App Auto-Patch version and macOS version
 - A **View in …** link for the MDM that manages the Mac, when AAP can build one
 

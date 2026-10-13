@@ -14,6 +14,17 @@ As of 3.7.1, each line starts with a fixed `YYYY-MM-DD HH:MM:SS` timestamp. Earl
 
 As of 3.7.0, verbose entries are never written to the main log. This keeps `aap.log` focused on ordinary workflow status even when Verbose Mode is enabled.
 
+### Versions recorded at install (Version 3.7.5)
+
+As of 3.7.5, a silent background patch and a normal install each record the installed version and the version being installed:
+
+```text
+[INFO] Silent background patch attempt for lowprofile: old version 1.2.0, new version 1.3.0
+[INFO] Installing lowprofile: old version 1.2.0, new version 1.3.0
+```
+
+The staged-installer line uses the same version text. The installed version comes from discovery. The version being installed comes from discovery, or from the staged `.version` file when discovery was skipped. A value that was not found is logged as `unknown`.
+
 ## Verbose Mode (Version 3.7+)
 
 Default: `/Library/Management/AppAutoPatch/logs/aap_verbose.log`
@@ -36,8 +47,10 @@ Version 3.7 also:
 - Caches host/script identity and reuses open log file descriptors
 - Removes high-frequency per-tick swiftDialog update logging
 
-The verbose log continues the rotation introduced in 3.6.0: once it exceeds
-`appAutoPatchVerboseLogArchiveSize` (default 10,000 KB), it is moved into
-`logs-verbose-archive`, capped at 10 archives.
+As of 3.7.5, each verbose run is kept on its own. `aap_verbose.log` holds only the current run. At the start of the next verbose run, the previous file is copied to `/Library/Management/AppAutoPatch/logs-verbose-archive/aap_verbose_YYYY-MM-DD-HHMMSS.log`. The time is when that previous run last wrote. `VerboseMode` off leaves `aap_verbose.log` untouched.
+
+`logs-verbose-archive` keeps 10 files. When a run leaves more than 10, the oldest file is deleted. A folder that already has more than 11 files comes down by one file each run.
+
+The size rotation from 3.6.0 remains: once `aap_verbose.log` exceeds `appAutoPatchVerboseLogArchiveSize` (default 10,000 KB), that file can also be moved into `logs-verbose-archive`.
 
 Because verbose output is no longer captured when Verbose Mode is off, enable it before reproducing an issue that requires detailed diagnostics.

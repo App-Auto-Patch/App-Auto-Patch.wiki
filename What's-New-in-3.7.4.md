@@ -1,5 +1,7 @@
 # What's New in App Auto-Patch 3.7.4
 
+Changes in 3.7.5 are on [What's New in 3.7.5](What's-New-in-3.7.5).
+
 This page summarizes the user-facing changes in **3.7.4**. For the full history, see the repository [CHANGELOG](https://github.com/App-Auto-Patch/App-Auto-Patch/blob/3.7.4/CHANGELOG.md). Earlier releases are on [What's New in 3.7.3](What's-New-in-3.7.3).
 
 There are no new settings.
