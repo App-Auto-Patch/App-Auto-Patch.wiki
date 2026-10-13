@@ -82,7 +82,7 @@ As of 3.7.4, App Auto-Patch rewrites the local `Installomator.sh` when it instal
 
 The wait then checks once a second and continues as soon as the app has closed. It still waits up to 30 seconds so a save dialog can be answered. This applies to `quit`, `quit_kill`, `prompt_user`, `prompt_user_then_kill`, `prompt_user_loop`, and `tell_user` / `tell_user_then_kill`. `kill` still closes the app without that wait.
 
-See [What's New in 3.7.4](What's-New-in-3.7.4).
+See [What's New](What's-New#version-374).
 
 ## Installomator Update Disable
 The AAP script will automatically check to see if there is a newer version of Installomator on GitHub than what currently exists in the `AAP` working folder. If you do not want Installomator to be automatically updated, you can disable it using the `InstallomatorUpdateDisable` key to `TRUE`

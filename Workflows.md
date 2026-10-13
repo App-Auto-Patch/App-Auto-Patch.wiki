@@ -12,11 +12,11 @@ Configuration profile example:<br />
 `<true/>`
 
 ## Update Staging (Version 3.6+)
-Pending updates can be pre-downloaded to a local staging folder before the user is ever prompted, making the actual install nearly instantaneous once approved. Staging always runs first - ahead of Background Patch Closed Apps and the user-facing dialog - and later steps reuse the staged installer instead of downloading it a second time, saving bandwidth. If a subsequent discovery detects a different version than what's already staged, the stale staged file is removed and the newer version is staged in its place.
+Pending updates can be pre-downloaded to a local staging folder before the user is ever prompted, making the actual install nearly instantaneous once approved. Staging always runs first - ahead of Background Patch Closed Apps and the user-facing dialog - and later steps reuse the staged installer instead of downloading it a second time, saving bandwidth. If a subsequent discovery detects a different known version than what's already staged, the stale staged file is removed and the newer version is staged in its place. As of 3.7.6, an existing staged installer is kept when the available version is unknown.
 
 This is disabled by default.
 
-As of 3.7.4, when an open app has to quit before install, the list row shows **Closing...** as soon as that app is found, including while a save dialog is open. The wait checks once a second and continues as soon as the app has closed. It still allows up to 30 seconds for the user to save. A staged installer no longer sits on **Downloading** for that wait. `kill` still closes the app without waiting for it to quit. [Details](What's-New-in-3.7.4).
+As of 3.7.4, when an open app has to quit before install, the list row shows **Closing...** as soon as that app is found, including while a save dialog is open. The wait checks once a second and continues as soon as the app has closed. It still allows up to 30 seconds for the user to save. A staged installer no longer sits on **Downloading** for that wait. `kill` still closes the app without waiting for it to quit. [Details](What's-New#version-374).
 
 Command option example:<br />
 `<key>WorkflowStageUpdates</key>`<br />

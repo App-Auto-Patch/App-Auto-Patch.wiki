@@ -1,11 +1,6 @@
-## App Auto-Patch 3.7.5
+## App Auto-Patch 3.7.6
 * [Introduction](Home)
-* [What's New: 3.7.5](What's-New-in-3.7.5)
-* [What's New: 3.7.4](What's-New-in-3.7.4)
-* [What's New: 3.7.3](What's-New-in-3.7.3)
-* [What's New: 3.7.2](What's-New-in-3.7.2)
-* [What's New: 3.7.1](What's-New-in-3.7.1)
-* [What's New: 3.6.0–3.7.0](What's-New-in-3.6.0-through-3.7.0)
+* [What's New](What's-New)
 * [Getting Started](Getting-Started)
 * [Installomator Integration](Installomator-Integration)
 * [Logs](Logs)

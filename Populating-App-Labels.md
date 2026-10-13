@@ -84,6 +84,8 @@ This applies to `RequiredLabels`, `OptionalLabels`, `IgnoredLabels`, and `Exclud
 
 Discovery also reads a header that names more than one label on a single line, such as `chatgpt|codex)`. Before 3.7.1 those fragments were skipped with no log entry, so an optional `chatgpt` label was never queued.
 
+As of 3.7.6, discovery queues the case name when the fragment filename is not itself a case name. `missiveapp.sh` is queued as `missive`. When the filename is one of the case names, that filename is still used: `bracketsio`, `chatgpt`, and `microsoftvisualstudiocode`.
+
 `swiftdialog`, `dialog`, and `appautopatch` are added to `IgnoredLabels` automatically. Discovery and background patching do not install those labels. App Auto-Patch itself is updated only by the [self-update check](Self-Update-Function).
 
 With this approach, App Auto-Patch empowers you to strike a balance between enforcing essential software installations, preserving specific configurations, and selectively updating non-essential software as needed. 
