@@ -1,4 +1,4 @@
-# App Auto-Patch v3.7.7
+# App Auto-Patch 3
 
 <!-- markdownlint-disable-next-line first-line-heading no-inline-html -->
 [<img align="left" alt="App Auto Patch" src="https://github.com/App-Auto-Patch/App-Auto-Patch/blob/main/Images/AAPLogo.png" width="128" />](https://github.com/App-Auto-Patch/App-Auto-Patch)
