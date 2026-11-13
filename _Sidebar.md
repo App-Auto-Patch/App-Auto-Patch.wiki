@@ -1,4 +1,4 @@
-## App Auto-Patch 3.7.6
+## App Auto-Patch 3
 * [Introduction](Home)
 * [What's New](What's-New)
 * [Getting Started](Getting-Started)
